@@ -1,0 +1,311 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import NepaliCalendar from '../components/NepaliCalendar.astro';
+import Footer from '../components/Footer.astro';
+import CAL from '../data/calendar-data.json';
+import DATA_2082 from '../data/calender-2082.json';
+import DATA_2083 from '../data/calender-2083.json';
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Nepali Calendar 2082/2083",
+      "alternateName": ["Nepali Patro Online", "Bikram Sambat Calendar", "BS Calendar", "Nepali Festival Calendar"],
+      "url": "https://dateconverternepali.com/nepali-calendar",
+      "description": "Free online Nepali Calendar with festivals, public holidays Nepal, and monthly/year view for BS 2082 and 2083.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dateconverternepali.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Nepali Calendar", "item": "https://dateconverternepali.com/nepali-calendar" }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the Nepali date today?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>You can check today's Nepali date on our homepage which displays the live Bikram Sambat date, day, and Nepal time. The date updates automatically at midnight. As of now, Nepal is in BS year 2083.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the major festivals in Nepali Calendar 2082?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>Major festivals in BS 2082 include Dashain (Ashwin), Tihar (Kartik), Holi (Falgun), Teej (Bhadra), Chhath (Kartik), and many more. Check our calendar for exact dates.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "How many days are in each Nepali month?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>Nepali months (Bikram Sambat) have 29 to 32 days. Unlike the Gregorian calendar, BS month lengths vary each year and are determined by astronomical calculations.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "When does the Nepali New Year start?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>The Nepali New Year starts on 1 Baisakh, which typically falls in mid-April of the Gregorian calendar. It marks the beginning of a new Bikram Sambat year.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the public holidays in Nepal?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>Nepal has numerous public holidays including Dashain, Tihar, Chhath, Holi, Buddha Jayanti, Republic Day, and many ethnic festivals. Our calendar marks all government-declared holidays.</p>" }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<Layout
+  title="Nepali Calendar 2082/2083 — Nepali Patro with Festivals & Holidays"
+  description="Free online Nepali Calendar (Nepali Patro) for 2082 & 2083 BS (2025/2026 AD). View nepali festival dates, public holidays Nepal, and bikram sambat calendar monthly view."
+  keywords="nepali calendar, nepali calendar 2082, nepali calendar 2083, nepali patro, nepali calendar today, bikram sambat calendar, dashain nepali calendar, tihar nepali calendar, nepali calendar 2025, nepali calendar 2026"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Navbar />
+
+  <!-- Page Hero -->
+  <section class="page-hero" aria-labelledby="page-hero-title">
+    <div class="page-hero-gradient" aria-hidden="true">
+      <div class="phg-blob phg-blob--blue"></div>
+      <div class="phg-blob phg-blob--violet"></div>
+      <div class="phg-blob phg-blob--teal"></div>
+    </div>
+    <div class="container page-hero-content">
+      <div class="page-hero-eyebrow">
+        <span class="badge">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <circle cx="5" cy="5" r="4" fill="#007cf0" opacity="0.2"/>
+            <circle cx="5" cy="5" r="2" fill="#007cf0"/>
+          </svg>
+          Nepali Patro Online — Bikram Sambat Calendar
+        </span>
+      </div>
+      <h1 class="page-hero-title" id="page-hero-title">
+        Nepali <span class="gradient-text">Calendar</span> 2082/2083
+      </h1>
+      <p class="page-hero-sub">
+        Browse the complete Nepali calendar with festivals and public holidays Nepal. Monthly view for BS 2082 &amp; 2083.
+      </p>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <NepaliCalendar CAL={CAL} DATA_2082={DATA_2082} DATA_2083={DATA_2083} />
+
+    <!-- SEO Content Section -->
+    <section class="seo-content container">
+      <h2>Nepali Calendar (Nepali Patro) — Complete Guide</h2>
+      <p>The Nepali Calendar, also known as Bikram Sambat (BS) Patro, is the official calendar of Nepal. Our online Nepali Patro provides a complete monthly view for BS 2082 and 2083 with all festivals, public holidays, and important dates marked.</p>
+
+      <h3>Nepali Festivals &amp; Holidays 2082/2083</h3>
+      <p>Nepal celebrates dozens of festivals throughout the year. Major festivals include Dashain (the biggest festival of Nepal), Tihar (festival of lights), Holi, Teej, Chhath, Buddha Jayanti, and many ethnic festivals. Our calendar highlights all government-declared public holidays and festivals for easy reference.</p>
+
+      <h3>Nepali Months in Bikram Sambat</h3>
+      <p>The Bikram Sambat calendar has 12 months: Baisakh, Jestha, Ashadh, Shrawan, Bhadra, Ashwin, Kartik, Mangsir, Poush, Magh, Falgun, and Chaitra. Each month has 29 to 32 days, and the lengths vary from year to year based on astronomical calculations.</p>
+
+      <h3>How to Use This Nepali Calendar</h3>
+      <p>Browse months using the navigation arrows. Click on any date to see details. The calendar shows both the Nepali (BS) date and corresponding English (AD) date. Festival days and public holidays are color-coded for quick identification. Use our <a href="/date-converter">date converter</a> to convert specific dates between BS and AD.</p>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section container">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item">
+        <summary>What is the Nepali date today?</summary>
+        <p>You can check today's Nepali date on our <a href="/">homepage</a> which displays the live Bikram Sambat date, day, and Nepal time. The date updates automatically at midnight. As of now, Nepal is in BS year 2083.</p>
+      </details>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* ── Page Hero ── */
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 56px 0 44px;
+    background: var(--color-canvas-soft);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .page-hero-gradient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .phg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    animation: phg-float 8s ease-in-out infinite;
+  }
+
+  .phg-blob--blue {
+    width: 420px; height: 320px;
+    top: -100px; left: -80px;
+    background: radial-gradient(circle, rgba(0,124,240,0.35), transparent 70%);
+    animation-delay: 0s;
+  }
+
+  .phg-blob--violet {
+    width: 360px; height: 260px;
+    top: -40px; right: 8%;
+    background: radial-gradient(circle, rgba(121,40,202,0.25), transparent 70%);
+    animation-delay: -3s;
+  }
+
+  .phg-blob--teal {
+    width: 300px; height: 280px;
+    bottom: -80px; left: 35%;
+    background: radial-gradient(circle, rgba(0,223,216,0.2), transparent 70%);
+    animation-delay: -5s;
+  }
+
+  @keyframes phg-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    33% { transform: translateY(-12px) scale(1.02); }
+    66% { transform: translateY(8px) scale(0.98); }
+  }
+
+  .page-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .page-hero-eyebrow { animation: dc-fadeInUp 0.4s ease both; }
+
+  .page-hero-title {
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 600;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    color: var(--color-ink);
+    margin: 0;
+    animation: dc-fadeInUp 0.4s ease 0.1s both;
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      var(--gradient-develop-start) 0%,
+      var(--gradient-preview-start) 50%,
+      var(--gradient-preview-end) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .page-hero-sub {
+    max-width: 480px;
+    font: var(--text-body-md);
+    color: var(--color-body);
+    margin: 0;
+    animation: dc-fadeInUp 0.4s ease 0.2s both;
+  }
+
+  @keyframes dc-fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .page-hero { padding: 40px 0 32px; }
+    .page-hero-title { letter-spacing: -1.5px; }
+  }
+
+  .seo-content {
+    padding: var(--space-3xl) 0;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .seo-content h2 {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-md);
+    text-align: center;
+  }
+  .seo-content h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: var(--space-lg) 0 var(--space-xs);
+  }
+  .seo-content p {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+    margin-bottom: var(--space-md);
+    max-width: 720px;
+  }
+  .seo-content a {
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+
+  .faq-section {
+    padding: 0 0 var(--space-3xl);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .faq-section h2 {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .faq-item summary {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-ink);
+    padding: var(--space-md) 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--color-mute);
+  }
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+  .faq-item p {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+    padding: 0 0 var(--space-md);
+    max-width: 720px;
+  }
+  .faq-item a {
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+</style>

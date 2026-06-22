@@ -1,0 +1,279 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import AgeCalculator from '../components/AgeCalculator.astro';
+import Footer from '../components/Footer.astro';
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Nepali Age Calculator",
+      "alternateName": ["BS Age Calculator", "Nepali Date Checker", "Bikram Sambat Age Calculator"],
+      "url": "https://dateconverternepali.com/age-calculator",
+      "description": "Calculate your exact age using bikram sambat date or AD calendar. Check your current nepali date and age in nepali calendar years.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Nepali Calendar", "item": "https://dateconverternepali.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Age Calculator", "item": "https://dateconverternepali.com/age-calculator" }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How to calculate age in Nepali calendar?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>Enter your date of birth in Bikram Sambat (BS) format in our age calculator. It will show your exact age in years, months, and days according to the Nepali calendar.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I calculate age using English (AD) date?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>Yes, our age calculator supports both Bikram Sambat (BS) and Gregorian (AD) date inputs. Switch between modes to calculate your age using either calendar system.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "How is age calculated in Bikram Sambat?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>Age in Bikram Sambat is calculated by counting the years, months, and days from your BS birth date to today's BS date. Since BS months have varying days (29–32), the calculation uses actual calendar data.</p>" }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<Layout
+  title="Nepali Age Calculator — Calculate Age in Bikram Sambat & AD | Nepali Calendar"
+  description="Free online Nepali age calculator. Calculate your exact age in years, months, and days using nepali date (Bikram Sambat) or English date (AD). Best age calculator for Nepal."
+  keywords="nepali age calculator, age calculator nepal, nepali age calculator online, age calculator english to nepali, nepali date age calculator, bs age calculator, date of birth calculator nepali, age calculator bs to ad, nepali date difference calculator"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Navbar />
+
+  <main>
+  <!-- Page Hero -->
+  <section class="page-hero" aria-labelledby="ac-page-hero-title">
+    <div class="page-hero-gradient" aria-hidden="true">
+      <div class="phg-blob phg-blob--violet"></div>
+      <div class="phg-blob phg-blob--blue"></div>
+      <div class="phg-blob phg-blob--pink"></div>
+    </div>
+    <div class="container page-hero-content">
+      <div class="page-hero-eyebrow">
+        <span class="badge">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <circle cx="5" cy="5" r="4" fill="#7928ca" opacity="0.2"/>
+            <circle cx="5" cy="5" r="2" fill="#7928ca"/>
+          </svg>
+          Nepali Calendar Tool — BS &amp; AD
+        </span>
+      </div>
+      <h1 class="page-hero-title" id="ac-page-hero-title">
+        Nepali <span class="gradient-text">Age Calculator</span>
+      </h1>
+      <p class="page-hero-sub">
+        Calculate your exact age in Years, Months, and Days using
+        the nepali date system (Bikram Sambat) or Gregorian (AD) calendar.
+      </p>
+    </div>
+  </section>
+
+  <AgeCalculator />
+
+  <!-- FAQ Section -->
+  <section class="faq-section container">
+    <h2>Frequently Asked Questions</h2>
+    <details class="faq-item">
+      <summary>Why calculate age in Bikram Sambat?</summary>
+      <p>Many official documents in Nepal — including citizenship certificates, academic records, and government forms — require your age or birth date in Bikram Sambat format. Our calculator helps you determine your exact BS age instantly.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How does the Nepali age calculator work?</summary>
+      <p>Enter your date of birth in BS or AD format. The calculator computes the difference between your birth date and today's date, accounting for the varying month lengths in the Bikram Sambat calendar (29–32 days per month). Results show your age in years, months, and days with precision.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I calculate age using English (AD) date?</summary>
+      <p>Yes, our age calculator supports both Bikram Sambat (BS) and Gregorian (AD) date inputs. Switch between modes to calculate your age using either calendar system.</p>
+    </details>
+  </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 56px 0 44px;
+    background: var(--color-canvas-soft);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .page-hero-gradient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .phg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    animation: phg-float 8s ease-in-out infinite;
+  }
+
+  .phg-blob--violet {
+    width: 420px; height: 320px;
+    top: -100px; left: -60px;
+    background: radial-gradient(circle, rgba(121,40,202,0.3), transparent 70%);
+    animation-delay: 0s;
+  }
+
+  .phg-blob--blue {
+    width: 360px; height: 260px;
+    top: -40px; right: 8%;
+    background: radial-gradient(circle, rgba(0,124,240,0.25), transparent 70%);
+    animation-delay: -3s;
+  }
+
+  .phg-blob--pink {
+    width: 300px; height: 260px;
+    bottom: -80px; left: 40%;
+    background: radial-gradient(circle, rgba(255,0,128,0.15), transparent 70%);
+    animation-delay: -5s;
+  }
+
+  @keyframes phg-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    33% { transform: translateY(-12px) scale(1.02); }
+    66% { transform: translateY(8px) scale(0.98); }
+  }
+
+  .page-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .page-hero-eyebrow { animation: ac-fadeInUp 0.4s ease both; }
+
+  .page-hero-title {
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 600;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    color: var(--color-ink);
+    margin: 0;
+    animation: ac-fadeInUp 0.4s ease 0.1s both;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #7928ca 0%, #ff0080 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .page-hero-sub {
+    max-width: 480px;
+    font: var(--text-body-md);
+    color: var(--color-body);
+    margin: 0;
+    animation: ac-fadeInUp 0.4s ease 0.2s both;
+  }
+
+  @keyframes ac-fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .page-hero { padding: 40px 0 32px; }
+    .page-hero-title { letter-spacing: -1.5px; }
+  }
+
+  .faq-section {
+    padding: 0 0 var(--space-3xl);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .faq-section h2 {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .faq-item summary {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-ink);
+    padding: var(--space-md) 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--color-mute);
+    transition: transform 0.2s;
+  }
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+  .faq-item p {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+    padding: 0 0 var(--space-md);
+    max-width: 720px;
+  }
+
+  .seo-content {
+    padding: var(--space-3xl) 0;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .seo-content h2 {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-md);
+    text-align: center;
+  }
+  .seo-content h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: var(--space-lg) 0 var(--space-xs);
+  }
+  .seo-content p {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+    margin-bottom: var(--space-md);
+    max-width: 720px;
+  }
+</style>

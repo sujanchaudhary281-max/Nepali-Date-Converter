@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="404 — Page Not Found | dateconverternepali.com" description="The page you're looking for doesn't exist." noindex={true}>
+  <Navbar />
+  <main class="error-page">
+    <h1>404</h1>
+    <p>Page not found. The page you're looking for doesn't exist.</p>
+    <a href="/">← Go back home</a>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .error-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+    padding: 2rem;
+  }
+  h1 {
+    font-size: 6rem;
+    font-weight: 600;
+    margin: 0;
+    color: #6366f1;
+  }
+  p {
+    font-size: 1.25rem;
+    color: #64748b;
+    margin: 1rem 0 2rem;
+  }
+  a {
+    color: #6366f1;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

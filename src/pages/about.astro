@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="About Us — Nepali Calendar | dateconverternepali.com"
+  description="Learn about dateconverternepali.com — your free online Nepali Calendar with date converter, age calculator, and more."
+>
+  <Navbar />
+  <main class="page-content">
+    <div class="container">
+      <h1>About Us</h1>
+
+      <p><strong>dateconverternepali.com</strong> is a free online platform providing accurate Nepali Calendar (Bikram Sambat) tools for millions of Nepali users worldwide.</p>
+
+      <h2>Our Mission</h2>
+      <p>To provide the most accurate and user-friendly Nepali calendar tools online — completely free, with no ads, and accessible to everyone.</p>
+
+      <h2>What We Offer</h2>
+      <ul>
+        <li><a href="/nepali-calendar"><strong>Nepali Calendar 2082/2083</strong></a> — Complete nepali patro with festivals, holidays, and monthly view in Bikram Sambat</li>
+        <li><a href="/date-converter"><strong>Nepali Date Converter</strong></a> — Convert between Bikram Sambat (BS) and Gregorian (AD) dates accurately online</li>
+        <li><a href="/age-calculator"><strong>Nepali Age Calculator</strong></a> — Calculate your exact age in years, months, and days using BS or AD dates</li>
+        <li><a href="/unicode/preeti-to-unicode"><strong>Preeti to Unicode Converter</strong></a> — Convert Preeti font text to Nepali Unicode instantly</li>
+        <li><a href="/unicode/unicode-to-preeti"><strong>Unicode to Preeti Converter</strong></a> — Convert Nepali Unicode text back to Preeti font format</li>
+        <li><a href="/rates/gold-silver"><strong>Gold &amp; Silver Price Nepal</strong></a> — Today's gold and silver rates per tola in Nepal</li>
+        <li><a href="/rates/exchange"><strong>Nepal Exchange Rate</strong></a> — Latest foreign currency exchange rates from Nepal Rastra Bank</li>
+      </ul>
+
+      <h2>Why Use Our Nepali Calendar?</h2>
+      <p>Our <a href="/nepali-calendar">online nepali patro</a> covers Bikram Sambat years 1970 to 2100 — the widest range available online. Whether you need to check <a href="/">today's nepali date</a>, find upcoming festivals, or <a href="/date-converter">convert english date to nepali date</a>, our tools deliver instant, accurate results.</p>
+
+      <h2>Accuracy &amp; Data Sources</h2>
+      <p>Our calendar data is sourced from verified Nepali astronomical references. The <a href="/date-converter">BS to AD converter</a> and <a href="/age-calculator">age calculator</a> use the same verified dataset ensuring consistent results across all tools.</p>
+
+      <h2>Contact</h2>
+      <p>Have feedback or suggestions? Visit our <a href="/contact">Contact Us</a> page to get in touch.</p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-content {
+    padding: var(--space-3xl) 0;
+  }
+  .page-content .container {
+    max-width: 900px;
+  }
+  .page-content h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-lg);
+  }
+  .page-content h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: var(--space-lg) 0 var(--space-sm);
+  }
+  .page-content p, .page-content ul {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+    margin-bottom: var(--space-md);
+  }
+  .page-content ul {
+    padding-left: var(--space-lg);
+  }
+  .page-content li {
+    margin-bottom: var(--space-xs);
+  }
+  .page-content a {
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+</style>

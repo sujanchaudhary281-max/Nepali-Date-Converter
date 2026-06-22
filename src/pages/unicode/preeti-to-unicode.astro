@@ -1,0 +1,598 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Nepali Unicode Converter",
+      "alternateName": ["Preeti to Unicode Converter", "English to Nepali Unicode", "Nepali Unicode Typing", "Nepali Unicode Keyboard", "Nepali Unicode Traditional", "Nepali Font Converter", "Romanized Nepali to Unicode"],
+      "url": "https://dateconverternepali.com/unicode/preeti-to-unicode",
+      "description": "Free Nepali Unicode converter — convert Preeti font to Unicode and type in Romanized Nepali online.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dateconverternepali.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Nepali Unicode", "item": "https://dateconverternepali.com/unicode/preeti-to-unicode" }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How to type Nepali Unicode?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>Use our Romanized Nepali tab — type in English (e.g., 'namaste') and it automatically converts to Nepali Unicode (नमस्ते). You can also paste Preeti font text and convert it to Unicode using the Preeti to Unicode tab.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "How to write / in Nepali Unicode Romanized?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>To type the '/' character in Nepali Unicode Romanized mode, use the forward slash key directly. The romanized converter only transliterates alphabetic characters — punctuation marks like /, ?, !, and symbols pass through unchanged.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "How to type Nepali Unicode in MS Word?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>Type your text using our Nepali Unicode converter, then copy the output and paste it directly into MS Word. Make sure your Word document uses a Unicode-compatible Nepali font like Mangal, Kalimati, or Noto Sans Devanagari.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "How to write in Nepali Unicode?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>Use our online tool — select the Romanized Nepali tab, type in English letters (e.g., 'Nepal' becomes नेपाल), and copy the Unicode output. Common mappings: aa=ा, ii=ी, uu=ू, chh=छ, sh=श, shri=श्री.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "How to type in Nepali Unicode Romanized?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>In Romanized mode, type English letters that phonetically match Nepali sounds. For example: 'ka'=क, 'kha'=ख, 'ga'=ग, 'gha'=घ. Use double vowels for long sounds (aa=ा, ii=ī). The converter handles conjuncts automatically.</p>" }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<Layout title="Nepali Unicode — Preeti to Unicode Converter Online | Free Nepali Typing" description="Free Nepali Unicode converter and keyboard online. Convert Preeti font to Unicode, type in Romanized Nepali, and get Nepali Unicode text instantly. Best nepali unicode typing tool." keywords="nepali unicode, nepali unicode converter, nepali unicode typing, preeti to unicode, nepali unicode keyboard, english to nepali unicode, nepali unicode romanized, nepali unicode traditional, nepali unicode converter online, roman to nepali unicode converter">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Navbar />
+
+  <section class="page-hero">
+    <div class="page-hero-gradient" aria-hidden="true">
+      <div class="phg-blob phg-blob--violet"></div>
+      <div class="phg-blob phg-blob--blue"></div>
+      <div class="phg-blob phg-blob--pink"></div>
+    </div>
+    <div class="container page-hero-content">
+      <div class="page-hero-eyebrow">
+        <span class="badge">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <circle cx="5" cy="5" r="4" fill="#7928ca" opacity="0.2"/>
+            <circle cx="5" cy="5" r="2" fill="#7928ca"/>
+          </svg>
+          Instant Conversion
+        </span>
+      </div>
+      <h1 class="page-hero-title">
+        Nepali <span class="gradient-text">Unicode</span> Converter
+      </h1>
+      <p class="page-hero-sub">
+        Convert between Preeti font and Nepali Unicode instantly.
+      </p>
+    </div>
+  </section>
+
+  <main class="container page-content">
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="romanized-to-unicode">Romanized Nepali</button>
+        <button class="tab" data-tab="preeti-to-unicode">Preeti to Unicode</button>
+        <button class="tab" data-tab="unicode-to-preeti">Unicode to Preeti</button>
+      </div>
+
+      <!-- Romanized Nepali to Unicode -->
+      <div class="tab-panel active" id="panel-romanized-to-unicode">
+        <div class="converter-grid">
+          <div class="field">
+            <label for="romanized-input">Type in Romanized Nepali</label>
+            <textarea id="romanized-input" placeholder="Type in English e.g. 'Nepal' → नेपाल, 'namaste' → नमस्ते, 'kahaa' → कहा (aa=ा, ii=ी, uu=ू, chh=छ, sh=श)" rows="8"></textarea>
+          </div>
+          <div class="field">
+            <label for="romanized-output">Nepali Unicode Output</label>
+            <textarea id="romanized-output" readonly rows="8"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="convert-r2u">Convert</button>
+          <button class="btn btn-secondary" id="copy-r2u">Copy Output</button>
+          <button class="btn btn-ghost" id="clear-r2u">Clear</button>
+        </div>
+      </div>
+
+      <!-- Preeti to Unicode -->
+      <div class="tab-panel" id="panel-preeti-to-unicode">
+        <div class="converter-grid">
+          <div class="field">
+            <label for="preeti-input">Preeti Text</label>
+            <textarea id="preeti-input" placeholder="Type or paste Preeti text here..." rows="8"></textarea>
+          </div>
+          <div class="field">
+            <label for="unicode-output">Unicode Output</label>
+            <textarea id="unicode-output" readonly rows="8"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="convert-p2u">Convert</button>
+          <button class="btn btn-secondary" id="copy-p2u">Copy Output</button>
+          <button class="btn btn-ghost" id="clear-p2u">Clear</button>
+        </div>
+      </div>
+
+      <!-- Unicode to Preeti -->
+      <div class="tab-panel" id="panel-unicode-to-preeti">
+        <div class="converter-grid">
+          <div class="field">
+            <label for="unicode-input">Unicode Text (Nepali)</label>
+            <textarea id="unicode-input" placeholder="नेपाली युनिकोड टेक्स्ट यहाँ पेस्ट गर्नुहोस्..." rows="8"></textarea>
+          </div>
+          <div class="field">
+            <label for="preeti-output">Preeti Output</label>
+            <textarea id="preeti-output" readonly rows="8"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="convert-u2p">Convert</button>
+          <button class="btn btn-secondary" id="copy-u2p">Copy Output</button>
+          <button class="btn btn-ghost" id="clear-u2p">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="faq-section container">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item">
+        <summary>How to type Nepali Unicode?</summary>
+        <p>Use our Romanized Nepali tab above — type in English (e.g., "namaste") and it automatically converts to Nepali Unicode (नमस्ते). You can also paste Preeti font text and convert it to Unicode using the Preeti to Unicode tab.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How to write / in Nepali Unicode Romanized?</summary>
+        <p>To type the "/" character in Nepali Unicode Romanized mode, use the forward slash key directly. The romanized converter only transliterates alphabetic characters — punctuation marks like /, ?, !, and symbols pass through unchanged.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How to type Nepali Unicode in MS Word?</summary>
+        <p>Type your text using our Nepali Unicode converter, then copy the output and paste it directly into MS Word. Make sure your Word document uses a Unicode-compatible Nepali font like Mangal, Kalimati, or Noto Sans Devanagari. No special software installation is needed.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How to write in Nepali Unicode?</summary>
+        <p>Use our online tool — select the Romanized Nepali tab, type in English letters (e.g., "Nepal" becomes नेपाल), and copy the Unicode output. Common mappings: aa=ा, ii=ी, uu=ू, chh=छ, sh=श, shri=श्री.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How to type in Nepali Unicode Romanized?</summary>
+        <p>In Romanized mode, type English letters that phonetically match Nepali sounds. For example: "ka"=क, "kha"=ख, "ga"=ग, "gha"=घ. Use double vowels for long sounds (aa=ा, ii=ी). The converter handles conjuncts automatically — just type naturally.</p>
+      </details>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-hero{position:relative;overflow:hidden;padding:56px 0 44px;background:var(--color-canvas-soft);border-bottom:1px solid var(--color-hairline)}.page-hero-gradient{position:absolute;inset:0;pointer-events:none;overflow:hidden}.phg-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:phg-float 8s ease-in-out infinite}.phg-blob--violet{width:420px;height:320px;top:-100px;left:-60px;background:radial-gradient(circle,rgba(121,40,202,.3),transparent 70%)}.phg-blob--blue{width:360px;height:260px;top:-40px;right:8%;background:radial-gradient(circle,rgba(0,124,240,.25),transparent 70%);animation-delay:-3s}.phg-blob--pink{width:300px;height:260px;bottom:-80px;left:40%;background:radial-gradient(circle,rgba(255,0,128,.15),transparent 70%);animation-delay:-5s}@keyframes phg-float{0%,100%{transform:translateY(0) scale(1)}33%{transform:translateY(-12px) scale(1.02)}66%{transform:translateY(8px) scale(.98)}}.page-hero-content{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}.page-hero-eyebrow{animation:ph-fadeUp .4s ease both}.page-hero-title{font-size:clamp(28px,5vw,46px);font-weight:600;letter-spacing:-2px;line-height:1.05;color:var(--color-ink);margin:0;animation:ph-fadeUp .4s ease .1s both}.gradient-text{background:linear-gradient(135deg,#7928ca 0%,#ff0080 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.page-hero-sub{max-width:480px;font:var(--text-body-md);color:var(--color-body);margin:0;animation:ph-fadeUp .4s ease .2s both}@keyframes ph-fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(max-width:600px){.page-hero{padding:40px 0 32px}.page-hero-title{letter-spacing:-1.5px}}
+
+  .page-content {
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+    max-width: 800px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-hairline);
+    padding-bottom: var(--space-xs);
+  }
+
+  .tab {
+    font: var(--text-body-sm-strong);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    color: var(--color-body);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    border: none;
+    background: none;
+  }
+
+  .tab:hover {
+    background: var(--color-canvas-soft-2);
+    color: var(--color-ink);
+  }
+
+  .tab.active {
+    color: var(--color-ink);
+    border-bottom: 2px solid #7928ca;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .converter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+  }
+
+  @media (max-width: 768px) {
+    .converter-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .field label {
+    display: block;
+    font: var(--text-body-sm-strong);
+    margin-bottom: var(--space-xs);
+  }
+
+  .field textarea {
+    width: 100%;
+    padding: var(--space-sm);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    resize: vertical;
+    font: var(--text-body-sm);
+    background: var(--color-canvas-soft);
+  }
+
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--color-ink);
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+
+  .faq-section {
+    padding: var(--space-3xl) 0;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .faq-section h2 {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .faq-item summary {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-ink);
+    padding: var(--space-md) 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--color-mute);
+  }
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+  .faq-item p {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+    padding: 0 0 var(--space-md);
+    max-width: 720px;
+  }
+</style>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(`panel-${(tab as HTMLElement).dataset.tab}`)?.classList.add('active');
+    });
+  });
+
+  // Romanized Nepali to Unicode conversion
+  const consonants: Record<string, string> = {
+    'kh':'ख','k':'क',
+    'gh':'घ','g':'ग',
+    'ng':'ङ',
+    'chh':'छ','ch':'च',
+    'jh':'झ','j':'ज',
+    'tth':'ठ','tt':'ट',
+    'ddh':'ढ','dd':'ड',
+    'th':'थ','t':'त',
+    'dh':'ध','d':'द',
+    'nn':'ण','n':'न',
+    'ph':'फ','p':'प',
+    'bh':'भ','b':'ब',
+    'm':'म',
+    'y':'य',
+    'r':'र',
+    'l':'ल',
+    'w':'व','v':'व',
+    'shh':'ष','sh':'श','s':'स',
+    'h':'ह',
+    'x':'ज','z':'ज',
+    'q':'क','f':'फ','c':'क'
+  };
+
+  const vowels: Record<string, [string, string]> = {
+    // [independent form, dependent/matra form]
+    'aa':['आ','ा'],'ai':['ऐ','ै'],'au':['औ','ौ'],
+    'a':['अ',''],
+    'ii':['ई','ी'],'i':['इ','ि'],
+    'uu':['ऊ','ू'],'u':['उ','ु'],
+    'e':['ए','े'],'o':['ओ','ो'],
+    'ri':['ऋ','ृ']
+  };
+
+  const numeralMap: Record<string, string> = {
+    '0':'०','1':'१','2':'२','3':'३','4':'४','5':'५','6':'६','7':'७','8':'८','9':'९'
+  };
+
+  function romanizedToUnicode(input: string): string {
+    input = input.toLowerCase();
+    let result = '';
+    let i = 0;
+    let pendingConsonant = ''; // consonant waiting for vowel or next consonant
+
+    function flushConsonant() {
+      if (pendingConsonant) {
+        result += pendingConsonant + '्'; // add halant (half form)
+        pendingConsonant = '';
+      }
+    }
+
+    while (i < input.length) {
+      const ch = input[i];
+
+      // Special characters
+      if (ch === '*') { if (pendingConsonant) { result += pendingConsonant; pendingConsonant = ''; } result += 'ँ'; i++; continue; }
+      if (ch === '^') { if (pendingConsonant) { result += pendingConsonant; pendingConsonant = ''; } result += 'ं'; i++; continue; }
+      if (ch === '.') { if (pendingConsonant) { result += pendingConsonant; pendingConsonant = ''; } result += '।'; i++; continue; }
+
+      // Numerals
+      if (numeralMap[ch]) { if (pendingConsonant) { result += pendingConsonant; pendingConsonant = ''; } result += numeralMap[ch]; i++; continue; }
+
+      // Space and other non-alpha
+      if (ch === ' ' || ch === ',' || ch === '\n') {
+        if (pendingConsonant) { result += pendingConsonant; pendingConsonant = ''; }
+        result += ch; i++; continue;
+      }
+
+      // Try matching vowels first (longest match)
+      let matched = false;
+      for (let len = 2; len >= 1; len--) {
+        const substr = input.substring(i, i + len);
+        if (vowels[substr]) {
+          if (pendingConsonant) {
+            // Vowel after consonant: consonant gets full form + matra
+            result += pendingConsonant + vowels[substr][1];
+            pendingConsonant = '';
+          } else {
+            // Independent vowel
+            result += vowels[substr][0];
+          }
+          i += len;
+          matched = true;
+          break;
+        }
+      }
+      if (matched) continue;
+
+      // Try matching consonants (longest match, up to 4 chars)
+      for (let len = 4; len >= 1; len--) {
+        const substr = input.substring(i, i + len);
+        if (consonants[substr]) {
+          if (pendingConsonant) {
+            // Consonant after consonant: previous becomes half (conjunct)
+            result += pendingConsonant + '्';
+          }
+          pendingConsonant = consonants[substr];
+          i += len;
+          matched = true;
+          break;
+        }
+      }
+      if (matched) continue;
+
+      // Unmatched character
+      if (pendingConsonant) { result += pendingConsonant; pendingConsonant = ''; }
+      result += ch;
+      i++;
+    }
+
+    // Final pending consonant gets inherent 'a' (no halant)
+    if (pendingConsonant) {
+      result += pendingConsonant;
+    }
+
+    return result;
+  }
+
+  // Romanized to Unicode actions
+  const r2uIn = document.getElementById('romanized-input') as HTMLTextAreaElement;
+  const r2uOut = document.getElementById('romanized-output') as HTMLTextAreaElement;
+  function runR2U() { if (r2uIn && r2uOut) r2uOut.value = romanizedToUnicode(r2uIn.value); }
+  r2uIn?.addEventListener('input', runR2U);
+  document.getElementById('convert-r2u')?.addEventListener('click', runR2U);
+  document.getElementById('copy-r2u')?.addEventListener('click', () => {
+    navigator.clipboard.writeText(r2uOut.value);
+  });
+  document.getElementById('clear-r2u')?.addEventListener('click', () => {
+    r2uIn.value = '';
+    r2uOut.value = '';
+  });
+
+  // Preeti to Unicode character map (based on Shuvayatra/preeti standard)
+  const preetiCharMap: Record<string, string> = {
+    "s":"क","v":"ख","r":"च","z":"श","f":"ा","b":"द","n":"ल","j":"व",
+    "S":"क्","V":"ख्","R":"च्","Z":"श्","F":"ँ","B":"द्य","N":"ल्","J":"व्",
+    "6":"ट","7":"ठ","3":"घ","8":"ड","9":"ढ","5":"छ",
+    "^":"६","&":"७","*":"८","(":"९",")":"०",
+    "!":"१","@":"२","#":"३","$":"४","%":"५",
+    "w":"ध","g":"न","c":"अ","o":"य","k":"प",
+    "W":"ध्","G":"न्","O":"इ","K":"प्",
+    "t":"त","T":"त्","p":"उ","P":"ए",
+    "u":"ग","U":"ग्","y":"थ","Y":"थ्",
+    "e":"भ","E":"भ्","a":"ब","A":"ब्",
+    "d":"म","D":"म्","h":"ज","H":"ज्",
+    "x":"ह","X":"ह्",";":"स",":":"स्",
+    "i":"ष्","I":"क्ष्",
+    "q":"त्र","Q":"त्त","1":"ज्ञ","2":"द्द","4":"द्ध",
+    "/":"र","\\":"्",".":"।","=":".",
+    "l":"ि","L":"ी","[":"ृ","]":"े","}":"ै",
+    "'":"ु","\"":"ू","+":"ं","C":"ऋ","M":"ः",
+    "`":"ञ","~":"ञ्","|":"्र",
+    "0":"ण्","-":"(","_":")",
+    "<":"?",">":"श्र",
+    ",":","," ":" ","\n":"\n"
+  };
+
+  // Post-processing rules for Preeti to Unicode (order matters)
+  const postRules: [RegExp, string][] = [
+    [/्ा/g, ''],
+    [/(त्र|त्त)([^उभप]+?)m/g, '$1m$2'],
+    [/त्रm/g, 'क्र'],
+    [/त्तm/g, 'क्त'],
+    [/([^उभप]+?)m/g, 'm$1'],
+    [/उm/g, 'ऊ'],
+    [/भm/g, 'झ'],
+    [/पm/g, 'फ'],
+    [/इ\{/g, 'ई'],
+    [/ि((.्)*[^्])/g, '$1ि'],
+    [/(.[\u093e\u093f\u0940\u0941\u0942\u0943\u0947\u0948\u094b\u094c\u0902\u0903\u0901]*?)\{/g, '{$1'],
+    [/((.्)*)\{/g, '{$1'],
+    [/\{/g, 'र्'],
+    [/([\u093e\u0940\u0941\u0942\u0943\u0947\u0948\u094b\u094c\u0902\u0903\u0901]+?)(्(.्)*[^्])/g, '$2$1'],
+    [/्([\u093e\u0940\u0941\u0942\u0943\u0947\u0948\u094b\u094c\u0902\u0903\u0901]+?)((.्)*[^्])/g, '्$2$1'],
+    [/([ंँ])([ािीुूृेैोौः]*)/g, '$2$1'],
+    [/ँँ/g, 'ँ'],
+    [/ंं/g, 'ं'],
+    [/ेे/g, 'े'],
+    [/ैै/g, 'ै'],
+    [/ुु/g, 'ु'],
+    [/ूू/g, 'ू'],
+    [/^ः/gm, ':'],
+    [/टृ/g, 'ट्ट'],
+    [/ेा/g, 'ाे'],
+    [/ैा/g, 'ाै'],
+    [/अाे/g, 'ओ'],
+    [/अाै/g, 'औ'],
+    [/अा/g, 'आ'],
+    [/एे/g, 'ऐ'],
+    [/ाे/g, 'ो'],
+    [/ाै/g, 'ौ']
+  ];
+
+  function preetiToUnicode(input: string): string {
+    // Step 1: Character-level mapping
+    let output = '';
+    for (let i = 0; i < input.length; i++) {
+      output += preetiCharMap[input[i]] ?? input[i];
+    }
+    // Step 2: Apply post-rules
+    for (const [pattern, replacement] of postRules) {
+      output = output.replace(pattern, replacement);
+    }
+    return output;
+  }
+
+  // Unicode to Preeti map (reverse mapping)
+  const unicodeToPreetiMap: Record<string, string> = {
+    "क":"s","क्":"S","ख":"v","ख्":"V","ग":"u","ग्":"U","घ":"3",
+    "घ्":"£","ङ":"ª","ङ्":"ª\\","च":"r","च्":"R","छ":"5","छ्":"5\\",
+    "ज":"h","ज्":"H","झ":"´","झ्":"‰","ञ":"`","ञ्":"~","ट":"6",
+    "ट्":"6\\","ठ":"7","ठ्":"7\\","ड":"8","ड्":"8\\","ढ":"9","ढ्":"9\\",
+    "ण":"0f","ण्":"0","त":"t","त्":"T","थ":"y","थ्":"Y","द":"b",
+    "द्":"B\\","ध":"w","ध्":"W","न":"g","न्":"G","प":"k","प्":"K",
+    "फ":"km","फ्":"ˆ","ब":"a","ब्":"A","भ":"e","भ्":"E","म":"d",
+    "म्":"D","य":"o","य्":"O\\","र":"/","र्":"{","ल":"n","ल्":"N",
+    "व":"j","व्":"J","श":"z","श्":"Z","ष":"if","ष्":"i","स":";",
+    "स्":":","ह":"x","ह्":"X",
+    "क्ष":"If","क्ष्":"I","त्र":"q","त्त":"Q","ज्ञ":"1",
+    "द्द":"2","द्ध":"4","द्य":"B","द्व":"å",
+    "१":"!","२":"@","३":"#","४":"$","५":"%","६":"^","७":"&","८":"*","९":"(","०":")",
+    "ा":"f","ि":"l","ी":"L","ु":"'","ू":"\"","े":"]","ै":"}",
+    "ो":"f]","ौ":"f}","ं":"+","ँ":"F","ृ":"[","ः":"M",
+    "्र":"|","्य":"Ø",
+    "अ":"c","आ":"cf","इ":"O","ई":"O{","उ":"p","ऊ":"pm",
+    "ऋ":"C","ए":"P","ऐ":"P]","ओ":"cf]","औ":"cf}",
+    "।":".",".":"=","ॐ":"ç"
+  };
+
+  const sortedKeys = Object.keys(unicodeToPreetiMap).sort((a, b) => b.length - a.length);
+
+  function unicodeToPreeti(input: string): string {
+    let output = '', i = 0;
+    while (i < input.length) {
+      let matched = false;
+      for (const key of sortedKeys) {
+        if (input.startsWith(key, i)) { output += unicodeToPreetiMap[key]; i += key.length; matched = true; break; }
+      }
+      if (!matched) { output += input[i]; i++; }
+    }
+    return output;
+  }
+
+  // Preeti to Unicode actions
+  const p2uIn = document.getElementById('preeti-input') as HTMLTextAreaElement;
+  const p2uOut = document.getElementById('unicode-output') as HTMLTextAreaElement;
+  function runP2U() { if (p2uIn && p2uOut) p2uOut.value = preetiToUnicode(p2uIn.value); }
+  p2uIn?.addEventListener('input', runP2U);
+  document.getElementById('convert-p2u')?.addEventListener('click', runP2U);
+  document.getElementById('copy-p2u')?.addEventListener('click', () => {
+    navigator.clipboard.writeText(p2uOut.value);
+  });
+  document.getElementById('clear-p2u')?.addEventListener('click', () => {
+    p2uIn.value = '';
+    p2uOut.value = '';
+  });
+
+  // Unicode to Preeti actions
+  const u2pIn = document.getElementById('unicode-input') as HTMLTextAreaElement;
+  const u2pOut = document.getElementById('preeti-output') as HTMLTextAreaElement;
+  function runU2P() { if (u2pIn && u2pOut) u2pOut.value = unicodeToPreeti(u2pIn.value); }
+  u2pIn?.addEventListener('input', runU2P);
+  document.getElementById('convert-u2p')?.addEventListener('click', runU2P);
+  document.getElementById('copy-u2p')?.addEventListener('click', () => {
+    navigator.clipboard.writeText(u2pOut.value);
+  });
+  document.getElementById('clear-u2p')?.addEventListener('click', () => {
+    u2pIn.value = '';
+    u2pOut.value = '';
+  });
+</script>

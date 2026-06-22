@@ -1,0 +1,193 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Nepali Unicode to Preeti Converter",
+  "alternateName": ["Unicode to Preeti Converter", "Nepali Font Converter", "Unicode to Preeti Online"],
+  "url": "https://dateconverternepali.com/unicode/unicode-to-preeti",
+  "description": "Convert Nepali Unicode text to Preeti font format instantly. Free online converter tool.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dateconverternepali.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Unicode to Preeti", "item": "https://dateconverternepali.com/unicode/unicode-to-preeti" }
+    ]
+  }
+};
+---
+
+<Layout title="Nepali Unicode to Preeti Converter Online — Free Font Converter" description="Convert Nepali Unicode to Preeti font format instantly. Free online unicode to preeti converter tool. Paste your Nepali Unicode text and get Preeti output." keywords="unicode to preeti, nepali unicode to preeti, unicode to preeti converter, nepali font converter, unicode to preeti online">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Navbar />
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-gradient" aria-hidden="true">
+      <div class="phg-blob phg-blob--violet"></div>
+      <div class="phg-blob phg-blob--blue"></div>
+      <div class="phg-blob phg-blob--pink"></div>
+    </div>
+    <div class="container page-hero-content">
+      <div class="page-hero-eyebrow">
+        <span class="badge">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <circle cx="5" cy="5" r="4" fill="#7928ca" opacity="0.2"/>
+            <circle cx="5" cy="5" r="2" fill="#7928ca"/>
+          </svg>
+          Instant Conversion
+        </span>
+      </div>
+      <h1 class="page-hero-title">
+        Unicode to <span class="gradient-text">Preeti</span> Converter
+      </h1>
+      <p class="page-hero-sub">
+        Paste your Nepali Unicode text and get Preeti font output instantly.
+      </p>
+    </div>
+  </section>
+
+  <main class="container page-content">
+    <div class="card">
+
+      <div class="converter-grid">
+        <div class="field">
+          <label for="unicode-input">Unicode Text (Nepali)</label>
+          <textarea id="unicode-input" placeholder="नेपाली युनिकोड टेक्स्ट यहाँ पेस्ट गर्नुहोस्..." rows="8"></textarea>
+        </div>
+        <div class="field">
+          <label for="preeti-output">Preeti Output</label>
+          <textarea id="preeti-output" readonly rows="8"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="convert-btn">Convert</button>
+        <button class="btn btn-secondary" id="copy-btn">Copy Output</button>
+        <button class="btn btn-ghost" id="clear-btn">Clear</button>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-hero{position:relative;overflow:hidden;padding:56px 0 44px;background:var(--color-canvas-soft);border-bottom:1px solid var(--color-hairline)}.page-hero-gradient{position:absolute;inset:0;pointer-events:none;overflow:hidden}.phg-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:phg-float 8s ease-in-out infinite}.phg-blob--violet{width:420px;height:320px;top:-100px;left:-60px;background:radial-gradient(circle,rgba(121,40,202,.3),transparent 70%)}.phg-blob--blue{width:360px;height:260px;top:-40px;right:8%;background:radial-gradient(circle,rgba(0,124,240,.25),transparent 70%);animation-delay:-3s}.phg-blob--pink{width:300px;height:260px;bottom:-80px;left:40%;background:radial-gradient(circle,rgba(255,0,128,.15),transparent 70%);animation-delay:-5s}@keyframes phg-float{0%,100%{transform:translateY(0) scale(1)}33%{transform:translateY(-12px) scale(1.02)}66%{transform:translateY(8px) scale(.98)}}.page-hero-content{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}.page-hero-eyebrow{animation:ph-fadeUp .4s ease both}.page-hero-title{font-size:clamp(28px,5vw,46px);font-weight:600;letter-spacing:-2px;line-height:1.05;color:var(--color-ink);margin:0;animation:ph-fadeUp .4s ease .1s both}.gradient-text{background:linear-gradient(135deg,#7928ca 0%,#ff0080 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.page-hero-sub{max-width:480px;font:var(--text-body-md);color:var(--color-body);margin:0;animation:ph-fadeUp .4s ease .2s both}@keyframes ph-fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(max-width:600px){.page-hero{padding:40px 0 32px}.page-hero-title{letter-spacing:-1.5px}}
+
+  .page-content {
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+    max-width: 800px;
+  }
+
+  .converter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+  }
+
+  @media (max-width: 768px) {
+    .converter-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .field label {
+    display: block;
+    font: var(--text-body-sm-strong);
+    margin-bottom: var(--space-xs);
+  }
+
+  .field textarea {
+    width: 100%;
+    padding: var(--space-sm);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    resize: vertical;
+    font: var(--text-body-sm);
+    background: var(--color-canvas-soft);
+  }
+
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--color-ink);
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+</style>
+
+<script>
+  const unicodeToPreeti: Record<string, string> = {
+    "क":"s","क्":"S","ख":"v","ख्":"V","ग":"u","ग्":"U","घ":"3",
+    "घ्":"£","ङ":"ª","ङ्":"ª\\","च":"r","च्":"R","छ":"5","छ्":"5\\",
+    "ज":"h","ज्":"H","झ":"´","झ्":"‰","ञ":"`","ञ्":"~","ट":"6",
+    "ट्":"6\\","ठ":"7","ठ्":"7\\","ड":"8","ड्":"8\\","ढ":"9","ढ्":"9\\",
+    "ण":"0f","ण्":"0","त":"t","त्":"T","थ":"y","थ्":"Y","द":"b",
+    "द्":"B\\","ध":"w","ध्":"W","न":"g","न्":"G","प":"k","प्":"K",
+    "फ":"km","फ्":"ˆ","ब":"a","ब्":"A","भ":"e","भ्":"E","म":"d",
+    "म्":"D","य":"o","य्":"O\\","र":"/","र्":"{","ल":"n","ल्":"N",
+    "व":"j","व्":"J","श":"z","श्":"Z","ष":"if","ष्":"i","स":";",
+    "स्":":","ह":"x","ह्":"X",
+    "क्ष":"If","क्ष्":"I","त्र":"q","त्त":"Q","ज्ञ":"1",
+    "द्द":"2","द्ध":"4","द्य":"B","द्व":"å",
+    "१":"!","२":"@","३":"#","४":"$","५":"%","६":"^","७":"&","८":"*","९":"(","०":")",
+    "ा":"f","ि":"l","ी":"L","ु":"'","ू":"\"","े":"]","ै":"}",
+    "ो":"f]","ौ":"f}","ं":"+","ँ":"F","ृ":"[","ः":"M",
+    "्र":"|","्य":"Ø",
+    "अ":"c","आ":"cf","इ":"O","ई":"O{","उ":"p","ऊ":"pm",
+    "ऋ":"C","ए":"P","ऐ":"P]","ओ":"cf]","औ":"cf}",
+    "।":".",".":"=","ॐ":"ç"
+  };
+
+  // Sort keys by length descending for greedy matching
+  const sortedKeys = Object.keys(unicodeToPreeti).sort((a, b) => b.length - a.length);
+
+  function convertUnicodeToPreeti(input: string): string {
+    let output = '';
+    let i = 0;
+    while (i < input.length) {
+      let matched = false;
+      for (const key of sortedKeys) {
+        if (input.startsWith(key, i)) {
+          output += unicodeToPreeti[key];
+          i += key.length;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) {
+        output += input[i];
+        i++;
+      }
+    }
+    return output;
+  }
+
+  document.getElementById('convert-btn')?.addEventListener('click', () => {
+    const input = (document.getElementById('unicode-input') as HTMLTextAreaElement).value;
+    (document.getElementById('preeti-output') as HTMLTextAreaElement).value = convertUnicodeToPreeti(input);
+  });
+
+  document.getElementById('copy-btn')?.addEventListener('click', () => {
+    const output = (document.getElementById('preeti-output') as HTMLTextAreaElement).value;
+    navigator.clipboard.writeText(output);
+  });
+
+  document.getElementById('clear-btn')?.addEventListener('click', () => {
+    (document.getElementById('unicode-input') as HTMLTextAreaElement).value = '';
+    (document.getElementById('preeti-output') as HTMLTextAreaElement).value = '';
+  });
+</script>

@@ -1,0 +1,1201 @@
+---
+// DateConverter — the main interactive component
+// Calendar data is sourced from src/data/calendar-data.json
+import CAL from '../data/calendar-data.json';
+---
+
+<section class="converter-section" id="converter" aria-labelledby="converter-heading">
+  <div class="container">
+    <div class="converter-card" role="main">
+      <!-- Screen-reader heading -->
+      <h2 class="sr-only" id="converter-heading">Nepali Date Converter</h2>
+
+      <!-- ── Direction Toggle ── -->
+      <div class="mode-toggle" role="group" aria-label="Conversion direction">
+        <button
+          type="button"
+          id="btn-bs-to-ad"
+          class="mode-tab mode-tab--active"
+          aria-pressed="true"
+        >
+          <span class="mode-tab-flag">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 22" aria-label="Nepal flag" role="img">
+              <polygon points="0,0 20,7 11,12 20,22 0,22" fill="#003893"/>
+              <polygon points="0,0 18,6.3 10.2,11 18,20 0,20" fill="#DC143C"/>
+              <polygon points="3,3.5 6.5,5 4.5,7.5" fill="white" transform="translate(1,4) scale(0.85)"/>
+              <circle cx="6" cy="15" r="2.2" fill="white" transform="translate(0,0)"/>
+              <path d="M4.5 15 Q6 12.5 7.5 15" fill="none" stroke="white" stroke-width="0.6"/>
+            </svg>
+          </span>
+          <span class="mode-tab-text">BS(Nepali) → AD(English)</span>
+          <span class="mode-tab-sub">Bikram Sambat to Gregorian</span>
+        </button>
+        <button
+          type="button"
+          id="btn-ad-to-bs"
+          class="mode-tab"
+          aria-pressed="false"
+        >
+          <span class="mode-tab-flag">🌐</span>
+          <span class="mode-tab-text">AD(English) → BS(Nepali)</span>
+          <span class="mode-tab-sub">Gregorian to Bikram Sambat</span>
+        </button>
+      </div>
+
+      <!-- ── Input fields ── -->
+      <div class="converter-fields">
+        <div class="field-group" id="year-group">
+          <label class="field-label" for="ss-year-input" id="year-label">Year</label>
+          <div class="ss" id="ss-year" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="year-label">
+            <div class="ss-trigger">
+              <input
+                id="ss-year-input"
+                type="text"
+                class="ss-input"
+                aria-autocomplete="list"
+                aria-controls="ss-year-list"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Year"
+                aria-label="Year"
+              />
+              <span class="ss-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <ul id="ss-year-list" role="listbox" class="ss-list" aria-label="Year options" hidden></ul>
+          </div>
+        </div>
+
+        <div class="field-group" id="month-group">
+          <label class="field-label" for="ss-month-input" id="month-label">Month</label>
+          <div class="ss" id="ss-month" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="month-label">
+            <div class="ss-trigger">
+              <input
+                id="ss-month-input"
+                type="text"
+                class="ss-input"
+                aria-autocomplete="list"
+                aria-controls="ss-month-list"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Month"
+                aria-label="Month"
+              />
+              <span class="ss-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <ul id="ss-month-list" role="listbox" class="ss-list" aria-label="Month options" hidden></ul>
+          </div>
+        </div>
+
+        <div class="field-group" id="day-group">
+          <label class="field-label" for="ss-day-input" id="day-label">Day</label>
+          <div class="ss" id="ss-day" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="day-label">
+            <div class="ss-trigger">
+              <input
+                id="ss-day-input"
+                type="text"
+                class="ss-input"
+                aria-autocomplete="list"
+                aria-controls="ss-day-list"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Day"
+                aria-label="Day"
+              />
+              <span class="ss-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <ul id="ss-day-list" role="listbox" class="ss-list" aria-label="Day options" hidden></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Action buttons ── -->
+      <div class="converter-actions">
+        <button type="button" id="btn-today" class="btn btn-secondary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <rect x="1" y="2" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M1 6H13" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4.5 1V3M9.5 1V3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          Use Today
+        </button>
+        <button type="button" id="btn-convert" class="btn btn-primary btn-sm">
+          Convert
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 7H11M8 4L11 7L8 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- ── Result ── -->
+      <div
+        class="converter-result"
+        id="converter-result"
+        aria-live="polite"
+        aria-atomic="true"
+        hidden
+      >
+        <div class="result-inner">
+          <div class="result-from" id="result-from"></div>
+          <div class="result-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="result-to" id="result-to"></div>
+        </div>
+        <div class="result-actions">
+          <button type="button" id="btn-copy" class="btn btn-ghost btn-sm" aria-label="Copy result to clipboard">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" id="icon-copy">
+              <rect x="4" y="4" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M4 4V3C4 2.45 3.55 2 3 2H2C1.45 2 1 2.45 1 3V10C1 10.55 1.45 11 2 11H3" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" id="icon-check" hidden>
+              <path d="M2 7L5.5 10.5L12 3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="btn-copy-text">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Error ── -->
+      <div class="converter-error" id="converter-error" role="alert" hidden>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M7 4.5V7.5M7 9.5H7.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span id="error-text">Invalid date.</span>
+      </div>
+    </div>
+
+    <!-- Quick reference table -->
+    <div class="quick-ref">
+      <p class="quick-ref-title">BS Month Reference</p>
+      <div class="quick-ref-table" role="table" aria-label="BS month names and approximate AD equivalents">
+        <div class="quick-ref-row quick-ref-row--header" role="row">
+          <span role="columnheader">BS Month</span>
+          <span role="columnheader">No.</span>
+          <span role="columnheader">≈ AD Period</span>
+        </div>
+        {CAL.BS_MONTHS.map((name, i) => (
+          <div class="quick-ref-row" role="row">
+            <span role="cell">{name}</span><span role="cell">{i + 1}</span><span role="cell">{CAL.BS_MONTHS_AD_PERIOD[i]}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ── Section layout ── */
+  .converter-section {
+    padding: var(--space-4xl) 0;
+    background: var(--color-canvas-soft);
+  }
+
+  .converter-section .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  /* ── Card ── */
+  .converter-card {
+    background: var(--color-canvas);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-4);
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    border: 1px solid var(--color-hairline);
+  }
+
+  /* ── Mode Toggle ── */
+  .mode-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xs);
+    background: var(--color-canvas-soft-2);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xxs);
+  }
+
+  .mode-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: calc(var(--radius-lg) - 3px);
+    border: none;
+    background: transparent;
+    color: var(--color-body);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    line-height: 1;
+  }
+
+  .mode-tab--active {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-2);
+  }
+
+  .mode-tab:not(.mode-tab--active):hover {
+    background: rgba(255,255,255,0.5);
+  }
+
+  .mode-tab-flag {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .mode-tab-text {
+    font: var(--text-body-sm-strong);
+    letter-spacing: -0.2px;
+  }
+
+  .mode-tab-sub {
+    font: var(--text-caption);
+    color: var(--color-mute);
+    text-align: center;
+  }
+
+  /* ── Fields ── */
+  .converter-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--space-sm);
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxs);
+  }
+
+  .field-label {
+    font: var(--text-body-sm-strong);
+    color: var(--color-ink);
+    letter-spacing: -0.1px;
+  }
+
+  /* ── SearchSelect (ss) ── */
+  .ss {
+    position: relative;
+  }
+
+  .ss-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .ss-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 36px 0 var(--space-md);
+    border: 1.5px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font: var(--text-body-sm);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .ss-input::placeholder {
+    color: var(--color-mute);
+  }
+
+  .ss-input:focus {
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
+    cursor: text;
+  }
+
+  .ss[aria-expanded="true"] .ss-input {
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
+  }
+
+  .ss-arrow {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-mute);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+  }
+
+  .ss[aria-expanded="true"] .ss-arrow {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  /* Dropdown */
+  .ss-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--color-canvas);
+    border: 1.5px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-5);
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 500;
+    padding: var(--space-xxs) 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-hairline) transparent;
+  }
+
+  .ss-list::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .ss-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .ss-list::-webkit-scrollbar-thumb {
+    background: var(--color-hairline-strong);
+    border-radius: 2px;
+  }
+
+  .ss-option {
+    padding: 8px var(--space-md);
+    font: var(--text-body-sm);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ss-option:hover,
+  .ss-option.ss-highlighted {
+    background: var(--color-canvas-soft-2);
+    cursor: pointer;
+  }
+
+  .ss-option.ss-selected {
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .ss-option.ss-selected::after {
+    content: '✓';
+    font-size: 12px;
+    color: var(--color-ink);
+  }
+
+  .ss-no-results {
+    padding: var(--space-sm);
+    font: var(--text-body-sm);
+    color: var(--color-mute);
+    text-align: center;
+  }
+
+  /* ── Actions ── */
+  .converter-actions {
+    display: flex;
+    gap: var(--space-sm);
+  }
+
+  .converter-actions .btn-primary {
+    flex: 1;
+  }
+
+  /* ── Result ── */
+  .converter-result {
+    background: var(--color-canvas-soft);
+    border: 1.5px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    animation: fadeInUp 0.3s ease both;
+  }
+
+  .result-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+
+  .result-from,
+  .result-to {
+    font: var(--text-body-md-strong);
+    color: var(--color-ink);
+    letter-spacing: -0.2px;
+  }
+
+  .result-to {
+    font-size: 18px;
+    letter-spacing: -0.4px;
+  }
+
+  .result-arrow {
+    color: var(--color-mute);
+    flex-shrink: 0;
+  }
+
+  .result-actions {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  /* ── Error ── */
+  .converter-error {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-error);
+    font: var(--text-body-sm);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-error-soft);
+    border-radius: var(--radius-sm);
+    animation: fadeIn 0.2s ease;
+  }
+
+  /* ── Quick ref ── */
+  .quick-ref {
+    width: 100%;
+    max-width: 640px;
+    background: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    overflow: hidden;
+  }
+
+  .quick-ref-title {
+    font: var(--text-caption-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-mute);
+    margin-bottom: var(--space-sm);
+  }
+
+  .quick-ref-table {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--color-hairline);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font: var(--text-caption);
+  }
+
+  .quick-ref-row {
+    display: contents;
+  }
+
+  .quick-ref-row > * {
+    background: var(--color-canvas);
+    padding: 6px var(--space-xs);
+  }
+
+  .quick-ref-row--header > * {
+    background: var(--color-canvas-soft-2);
+    font: var(--text-caption);
+    font-weight: 500;
+    color: var(--color-body);
+  }
+
+  .quick-ref-row:not(.quick-ref-row--header) > *:first-child {
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .converter-card {
+      padding: var(--space-lg);
+      border-radius: var(--radius-lg);
+    }
+
+    .converter-fields {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    #day-group {
+      grid-column: 1 / -1;
+    }
+
+    .mode-tab-sub {
+      display: none;
+    }
+
+    .mode-tab {
+      padding: var(--space-xs) var(--space-sm);
+    }
+  }
+
+  @media (max-width: 400px) {
+    .converter-fields {
+      grid-template-columns: 1fr;
+    }
+
+    #day-group {
+      grid-column: auto;
+    }
+  }
+</style>
+
+<script is:inline define:vars={{ CAL }}>
+(function () {
+  'use strict';
+
+  /* ═══════════════════════════════════════════════════════════
+     BS CALENDAR DATA — sourced from calendar-data.json
+     Reference epoch: BS 1970 Baishakh 1 = AD April 13, 1913
+     ═══════════════════════════════════════════════════════════ */
+  var BS_START_YEAR   = CAL.BS_START_YEAR;
+  var BS_DATA         = CAL.BS_DATA;
+  var BS_MONTHS       = CAL.BS_MONTHS;
+  var AD_MONTHS       = CAL.AD_MONTHS;
+  var AD_MONTHS_SHORT = CAL.AD_MONTHS_SHORT;
+  var DAYS_OF_WEEK    = CAL.WEEKDAYS_FULL;
+
+  // AD epoch parsed from JSON ("YYYY-MM-DD"), built in local time
+  var _ep = CAL.AD_EPOCH.split('-');
+  var AD_EPOCH = new Date(+_ep[0], +_ep[1] - 1, +_ep[2]);
+
+  /* ═══════════════════════════════════════════════════════════
+     CONVERSION FUNCTIONS
+     ═══════════════════════════════════════════════════════════ */
+
+  /** Count total BS days from BS epoch (1970-01-01) to given BS date */
+  function bsTotalDays(year, month, day) {
+    var total = 0;
+    for (var y = BS_START_YEAR; y < year; y++) {
+      var idx = y - BS_START_YEAR;
+      if (!BS_DATA[idx]) break;
+      for (var m = 0; m < 12; m++) total += BS_DATA[idx][m];
+    }
+    var yIdx = year - BS_START_YEAR;
+    if (!BS_DATA[yIdx]) return -1;
+    for (var m = 0; m < month - 1; m++) total += BS_DATA[yIdx][m];
+    total += day - 1;
+    return total;
+  }
+
+  /** BS → AD */
+  function bsToAd(bsYear, bsMonth, bsDay) {
+    var totalDays = bsTotalDays(bsYear, bsMonth, bsDay);
+    if (totalDays < 0) return null;
+    var adDate = new Date(AD_EPOCH);
+    adDate.setDate(adDate.getDate() + totalDays);
+    return adDate;
+  }
+
+  /** AD → BS */
+  function adToBs(adYear, adMonth, adDay) {
+    var target = new Date(adYear, adMonth - 1, adDay);
+    var diffMs = target - AD_EPOCH;
+    if (diffMs < 0) return null;
+    var totalDays = Math.round(diffMs / 86400000);
+
+    var bsYear = BS_START_YEAR;
+    var remaining = totalDays;
+
+    while (true) {
+      var idx = bsYear - BS_START_YEAR;
+      if (!BS_DATA[idx]) { bsYear--; break; }
+      var daysInYear = BS_DATA[idx].reduce(function(a, b) { return a + b; }, 0);
+      if (remaining < daysInYear) break;
+      remaining -= daysInYear;
+      bsYear++;
+    }
+
+    var bsMonth = 1;
+    var yIdx2 = bsYear - BS_START_YEAR;
+    for (var m = 0; m < 12; m++) {
+      if (remaining < BS_DATA[yIdx2][m]) { bsMonth = m + 1; break; }
+      remaining -= BS_DATA[yIdx2][m];
+    }
+
+    return { year: bsYear, month: bsMonth, day: remaining + 1 };
+  }
+
+  /** Get today in BS */
+  function getTodayBs() {
+    var now = new Date();
+    return adToBs(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  }
+
+  /** Get max days in a BS month */
+  function getBsMonthDays(year, month) {
+    var idx = year - BS_START_YEAR;
+    if (!BS_DATA[idx]) return 30;
+    return BS_DATA[idx][month - 1];
+  }
+
+  /** Get max days in an AD month */
+  function getAdMonthDays(year, month) {
+    var days31 = [1,3,5,7,8,10,12];
+    if (days31.indexOf(month) !== -1) return 31;
+    if (month === 2) {
+      var leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+      return leap ? 29 : 28;
+    }
+    return 30;
+  }
+
+  /** Validate a BS date */
+  function isValidBs(year, month, day) {
+    if (year < BS_START_YEAR || year > BS_START_YEAR + BS_DATA.length - 1) return false;
+    if (month < 1 || month > 12) return false;
+    if (day < 1 || day > getBsMonthDays(year, month)) return false;
+    return true;
+  }
+
+  /** Validate an AD date */
+  function isValidAd(year, month, day) {
+    if (year < CAL.AD_YEAR_START || year > CAL.AD_YEAR_END) return false;
+    if (month < 1 || month > 12) return false;
+    if (day < 1 || day > getAdMonthDays(year, month)) return false;
+    return true;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     SEARCHABLE SELECT (SearchSelect)
+     ═══════════════════════════════════════════════════════════ */
+  function SearchSelect(containerId, onChangeFn) {
+    this.container = document.getElementById(containerId);
+    this.input = this.container.querySelector('.ss-input');
+    this.list = this.container.querySelector('.ss-list');
+    this.onChange = onChangeFn;
+    this.options = [];    // [{value, label}]
+    this.selectedValue = null;
+    this.isOpen = false;
+    this.highlightedIdx = -1;
+    this.filteredOptions = [];
+
+    this._bindEvents();
+  }
+
+  SearchSelect.prototype._renderList = function() {
+    var self = this;
+    if (!self.filteredOptions.length) {
+      self.list.innerHTML = '<li class="ss-no-results" role="option" aria-disabled="true">No results</li>';
+      return;
+    }
+    self.list.innerHTML = self.filteredOptions.map(function(opt, i) {
+      var isSelected = String(opt.value) === String(self.selectedValue);
+      var isHighlighted = i === self.highlightedIdx;
+      var cls = 'ss-option' +
+        (isSelected ? ' ss-selected' : '') +
+        (isHighlighted ? ' ss-highlighted' : '');
+      return '<li role="option" class="' + cls + '" data-value="' + opt.value + '" aria-selected="' + isSelected + '">' +
+        opt.label + '</li>';
+    }).join('');
+  };
+
+  SearchSelect.prototype._getLabel = function(value) {
+    var opt = this.options.find(function(o) { return String(o.value) === String(value); });
+    return opt ? opt.label : '';
+  };
+
+  SearchSelect.prototype.open = function() {
+    var self = this;
+    self.isOpen = true;
+    self.filteredOptions = self.options.slice();
+    self.highlightedIdx = -1;
+    // Find currently selected
+    for (var i = 0; i < self.filteredOptions.length; i++) {
+      if (String(self.filteredOptions[i].value) === String(self.selectedValue)) {
+        self.highlightedIdx = i;
+        break;
+      }
+    }
+    self.container.setAttribute('aria-expanded', 'true');
+    self.list.hidden = false;
+    self._renderList();
+    self.input.select();
+    self.input.value = '';
+    // Scroll to highlighted
+    var highlighted = self.list.querySelector('.ss-highlighted');
+    if (highlighted) setTimeout(function() { highlighted.scrollIntoView({ block: 'nearest' }); }, 0);
+
+    // Close all other open selects
+    document.querySelectorAll('.ss[aria-expanded="true"]').forEach(function(el) {
+      if (el !== self.container) {
+        el.setAttribute('aria-expanded', 'false');
+        el.querySelector('.ss-list').hidden = true;
+      }
+    });
+  };
+
+  SearchSelect.prototype.close = function() {
+    this.isOpen = false;
+    this.container.setAttribute('aria-expanded', 'false');
+    this.list.hidden = true;
+    this.highlightedIdx = -1;
+    this.input.value = this._getLabel(this.selectedValue);
+  };
+
+  SearchSelect.prototype.selectOption = function(value) {
+    this.selectedValue = String(value);
+    this.input.value = this._getLabel(value);
+    this.close();
+    this.onChange(value);
+  };
+
+  SearchSelect.prototype._filter = function(query) {
+    var q = query.toLowerCase().trim();
+    this.filteredOptions = q
+      ? this.options.filter(function(o) {
+          return o.label.toLowerCase().indexOf(q) !== -1 ||
+                 String(o.value).indexOf(q) !== -1;
+        })
+      : this.options.slice();
+    this.highlightedIdx = this.filteredOptions.length > 0 ? 0 : -1;
+    this._renderList();
+  };
+
+  SearchSelect.prototype._bindEvents = function() {
+    var self = this;
+
+    self.input.addEventListener('click', function() {
+      if (self.isOpen) self.close();
+      else self.open();
+    });
+
+    self.input.addEventListener('input', function() {
+      if (!self.isOpen) self.open();
+      self._filter(self.input.value);
+    });
+
+    self.input.addEventListener('keydown', function(e) {
+      if (!self.isOpen) {
+        if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          self.open();
+        }
+        return;
+      }
+      switch (e.key) {
+        case 'ArrowDown':
+          e.preventDefault();
+          self.highlightedIdx = Math.min(self.highlightedIdx + 1, self.filteredOptions.length - 1);
+          self._renderList();
+          var hl = self.list.querySelector('.ss-highlighted');
+          if (hl) hl.scrollIntoView({ block: 'nearest' });
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          self.highlightedIdx = Math.max(self.highlightedIdx - 1, 0);
+          self._renderList();
+          var hlu = self.list.querySelector('.ss-highlighted');
+          if (hlu) hlu.scrollIntoView({ block: 'nearest' });
+          break;
+        case 'Enter':
+          e.preventDefault();
+          if (self.highlightedIdx >= 0 && self.filteredOptions[self.highlightedIdx]) {
+            self.selectOption(self.filteredOptions[self.highlightedIdx].value);
+          }
+          break;
+        case 'Escape':
+        case 'Tab':
+          self.close();
+          break;
+      }
+    });
+
+    self.list.addEventListener('mousedown', function(e) {
+      var optEl = e.target.closest('.ss-option');
+      if (optEl && optEl.dataset.value) {
+        e.preventDefault();
+        self.selectOption(optEl.dataset.value);
+      }
+    });
+
+    self.input.addEventListener('blur', function() {
+      setTimeout(function() { if (self.isOpen) self.close(); }, 150);
+    });
+  };
+
+  SearchSelect.prototype.setValue = function(value) {
+    this.selectedValue = String(value);
+    this.input.value = this._getLabel(value);
+  };
+
+  SearchSelect.prototype.setOptions = function(optionsArr, preserveValue) {
+    this.options = optionsArr;
+    this.filteredOptions = optionsArr.slice();
+    if (!preserveValue || !optionsArr.find(function(o) { return String(o.value) === String(this.selectedValue); }, this)) {
+      // Try to preserve the value if still valid, else use last option
+      var match = optionsArr.find(function(o) { return String(o.value) === String(this.selectedValue); }, this);
+      if (!match) {
+        this.selectedValue = optionsArr.length ? String(optionsArr[optionsArr.length - 1].value) : null;
+      }
+    }
+    this.input.value = this._getLabel(this.selectedValue);
+  };
+
+  /* ═══════════════════════════════════════════════════════════
+     APP STATE & UI
+     ═══════════════════════════════════════════════════════════ */
+  var mode = 'bs-to-ad'; // 'bs-to-ad' | 'ad-to-bs'
+  var yearSS, monthSS, daySS;
+
+  function makeBsYearOptions() {
+    var opts = [];
+    for (var y = BS_START_YEAR; y <= BS_START_YEAR + BS_DATA.length - 1; y++) {
+      opts.push({ value: String(y), label: String(y) });
+    }
+    return opts;
+  }
+
+  function makeAdYearOptions() {
+    var opts = [];
+    for (var y = CAL.AD_YEAR_START; y <= CAL.AD_YEAR_END; y++) {
+      opts.push({ value: String(y), label: String(y) });
+    }
+    return opts;
+  }
+
+  function makeBsMonthOptions() {
+    return BS_MONTHS.map(function(name, i) {
+      return { value: String(i + 1), label: name + ' (' + (i + 1) + ')' };
+    });
+  }
+
+  function makeAdMonthOptions() {
+    return AD_MONTHS.map(function(name, i) {
+      return { value: String(i + 1), label: name };
+    });
+  }
+
+  function makeDayOptions(maxDay) {
+    var opts = [];
+    for (var d = 1; d <= maxDay; d++) {
+      opts.push({ value: String(d), label: String(d) });
+    }
+    return opts;
+  }
+
+  function getCurrentValues() {
+    return {
+      year: parseInt(yearSS.selectedValue),
+      month: parseInt(monthSS.selectedValue),
+      day: parseInt(daySS.selectedValue)
+    };
+  }
+
+  function updateDayOptions() {
+    var v = getCurrentValues();
+    var maxDay;
+    if (mode === 'bs-to-ad') {
+      maxDay = getBsMonthDays(v.year, v.month);
+    } else {
+      maxDay = getAdMonthDays(v.year, v.month);
+    }
+    var currentDay = parseInt(daySS.selectedValue);
+    var clampedDay = Math.min(currentDay || 1, maxDay);
+    daySS.setOptions(makeDayOptions(maxDay), false);
+    daySS.setValue(String(clampedDay));
+  }
+
+  function showResult(fromStr, toStr) {
+    var resultEl = document.getElementById('converter-result');
+    var fromEl = document.getElementById('result-from');
+    var toEl = document.getElementById('result-to');
+    var errorEl = document.getElementById('converter-error');
+
+    fromEl.textContent = fromStr;
+    toEl.textContent = toStr;
+    resultEl.hidden = false;
+    errorEl.hidden = true;
+
+    // Re-trigger animation
+    resultEl.classList.remove('result-show');
+    void resultEl.offsetWidth;
+    resultEl.classList.add('result-show');
+  }
+
+  function showError(msg) {
+    var resultEl = document.getElementById('converter-result');
+    var errorEl = document.getElementById('converter-error');
+    var errorText = document.getElementById('error-text');
+    resultEl.hidden = true;
+    errorText.textContent = msg;
+    errorEl.hidden = false;
+  }
+
+  function hideResult() {
+    document.getElementById('converter-result').hidden = true;
+    document.getElementById('converter-error').hidden = true;
+  }
+
+  function doConvert() {
+    var v = getCurrentValues();
+    if (isNaN(v.year) || isNaN(v.month) || isNaN(v.day)) { hideResult(); return; }
+
+    if (mode === 'bs-to-ad') {
+      if (!isValidBs(v.year, v.month, v.day)) {
+        showError('Invalid BS date. Day ' + v.day + ' exceeds ' + BS_MONTHS[v.month-1] + ' ' + v.year + '.');
+        return;
+      }
+      var adDate = bsToAd(v.year, v.month, v.day);
+      if (!adDate) { showError('Conversion out of supported range.'); return; }
+      var fromStr = BS_MONTHS[v.month - 1] + ' ' + v.day + ', ' + v.year + ' B.S.';
+      var toStr = AD_MONTHS[adDate.getMonth()] + ' ' + adDate.getDate() + ', ' + adDate.getFullYear() + ' A.D.' +
+        '  (' + DAYS_OF_WEEK[adDate.getDay()] + ')';
+      showResult(fromStr, toStr);
+    } else {
+      if (!isValidAd(v.year, v.month, v.day)) {
+        showError('Invalid AD date. Please check the day for the selected month.');
+        return;
+      }
+      var bsDate = adToBs(v.year, v.month, v.day);
+      if (!bsDate) { showError('Conversion out of supported range (AD 1913–2043).'); return; }
+      var fromStr2 = AD_MONTHS[v.month - 1] + ' ' + v.day + ', ' + v.year + ' A.D.';
+      var toStr2 = BS_MONTHS[bsDate.month - 1] + ' ' + bsDate.day + ', ' + bsDate.year + ' B.S.';
+      showResult(fromStr2, toStr2);
+    }
+  }
+
+  // Persisted state for each mode
+  var savedState = {
+    'bs-to-ad': null,
+    'ad-to-bs': null
+  };
+
+  function saveCurrentState() {
+    var resultEl = document.getElementById('converter-result');
+    var fromEl = document.getElementById('result-from');
+    var toEl = document.getElementById('result-to');
+    var errorEl = document.getElementById('converter-error');
+    var errorTextEl = document.getElementById('error-text');
+
+    savedState[mode] = {
+      year: yearSS.selectedValue,
+      month: monthSS.selectedValue,
+      day: daySS.selectedValue,
+      resultFrom: fromEl.textContent,
+      resultTo: toEl.textContent,
+      resultHidden: resultEl.hidden,
+      errorText: errorTextEl.textContent,
+      errorHidden: errorEl.hidden
+    };
+  }
+
+  function restoreSavedState(prev) {
+    var resultEl = document.getElementById('converter-result');
+    var fromEl = document.getElementById('result-from');
+    var toEl = document.getElementById('result-to');
+    var errorEl = document.getElementById('converter-error');
+    var errorTextEl = document.getElementById('error-text');
+
+    if (prev) {
+      yearSS.setValue(prev.year);
+      monthSS.setValue(prev.month);
+      var maxDays = (mode === 'bs-to-ad') ? getBsMonthDays(parseInt(prev.year), parseInt(prev.month)) : getAdMonthDays(parseInt(prev.year), parseInt(prev.month));
+      daySS.setOptions(makeDayOptions(maxDays), false);
+      daySS.setValue(prev.day);
+
+      // Restore result / error
+      fromEl.textContent = prev.resultFrom || '';
+      toEl.textContent = prev.resultTo || '';
+      resultEl.hidden = prev.hasOwnProperty('resultHidden') ? prev.resultHidden : true;
+      errorTextEl.textContent = prev.errorText || '';
+      errorEl.hidden = prev.hasOwnProperty('errorHidden') ? prev.errorHidden : true;
+    } else {
+      if (mode === 'bs-to-ad') {
+        var todayBs = getTodayBs();
+        if (todayBs) {
+          yearSS.setValue(String(todayBs.year));
+          monthSS.setValue(String(todayBs.month));
+          daySS.setOptions(makeDayOptions(getBsMonthDays(todayBs.year, todayBs.month)), false);
+          daySS.setValue(String(todayBs.day));
+        } else {
+          updateDayOptions();
+        }
+      } else {
+        var now = new Date();
+        yearSS.setValue(String(now.getFullYear()));
+        monthSS.setValue(String(now.getMonth() + 1));
+        daySS.setOptions(makeDayOptions(getAdMonthDays(now.getFullYear(), now.getMonth() + 1)), false);
+        daySS.setValue(String(now.getDate()));
+      }
+      hideResult();
+    }
+  }
+
+  function switchMode(newMode) {
+    // Save current state before switching
+    saveCurrentState();
+
+    mode = newMode;
+
+    var btnBsAd = document.getElementById('btn-bs-to-ad');
+    var btnAdBs = document.getElementById('btn-ad-to-bs');
+
+    if (mode === 'bs-to-ad') {
+      btnBsAd.classList.add('mode-tab--active');
+      btnBsAd.setAttribute('aria-pressed', 'true');
+      btnAdBs.classList.remove('mode-tab--active');
+      btnAdBs.setAttribute('aria-pressed', 'false');
+      yearSS.setOptions(makeBsYearOptions(), false);
+      monthSS.setOptions(makeBsMonthOptions(), false);
+      restoreSavedState(savedState['bs-to-ad']);
+    } else {
+      btnAdBs.classList.add('mode-tab--active');
+      btnAdBs.setAttribute('aria-pressed', 'true');
+      btnBsAd.classList.remove('mode-tab--active');
+      btnBsAd.setAttribute('aria-pressed', 'false');
+      yearSS.setOptions(makeAdYearOptions(), false);
+      monthSS.setOptions(makeAdMonthOptions(), false);
+      restoreSavedState(savedState['ad-to-bs']);
+    }
+  }
+
+  function setToday() {
+    if (mode === 'bs-to-ad') {
+      var todayBs = getTodayBs();
+      if (!todayBs) return;
+      yearSS.setValue(String(todayBs.year));
+      monthSS.setValue(String(todayBs.month));
+      updateDayOptions();
+      daySS.setValue(String(todayBs.day));
+    } else {
+      var now2 = new Date();
+      yearSS.setValue(String(now2.getFullYear()));
+      monthSS.setValue(String(now2.getMonth() + 1));
+      updateDayOptions();
+      daySS.setValue(String(now2.getDate()));
+    }
+    doConvert();
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     COPY TO CLIPBOARD
+     ═══════════════════════════════════════════════════════════ */
+  function copyResult() {
+    var fromEl = document.getElementById('result-from');
+    var toEl = document.getElementById('result-to');
+    var text = fromEl.textContent + ' → ' + toEl.textContent;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showCopyFeedback);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showCopyFeedback(); } catch(_) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function showCopyFeedback() {
+    var iconCopy = document.getElementById('icon-copy');
+    var iconCheck = document.getElementById('icon-check');
+    var btnText = document.getElementById('btn-copy-text');
+    iconCopy.hidden = true;
+    iconCheck.hidden = false;
+    btnText.textContent = 'Copied!';
+    setTimeout(function() {
+      iconCopy.hidden = false;
+      iconCheck.hidden = true;
+      btnText.textContent = 'Copy';
+    }, 2000);
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     INIT
+     ═══════════════════════════════════════════════════════════ */
+  document.addEventListener('DOMContentLoaded', function() {
+    // Get today's BS date
+    var todayBs = getTodayBs();
+    var initYear = todayBs ? todayBs.year : 2083;
+    var initMonth = todayBs ? todayBs.month : 2;
+    var initDay = todayBs ? todayBs.day : 1;
+    var initMaxDay = getBsMonthDays(initYear, initMonth);
+
+    // Create SearchSelects
+    yearSS = new SearchSelect('ss-year', function(val) {
+      updateDayOptions();
+    });
+    monthSS = new SearchSelect('ss-month', function(val) {
+      updateDayOptions();
+    });
+    daySS = new SearchSelect('ss-day', function(val) {
+      // result stays until Convert is clicked
+    });
+
+    // Populate with BS options (default mode is bs-to-ad)
+    yearSS.setOptions(makeBsYearOptions(), false);
+    yearSS.setValue(String(initYear));
+
+    monthSS.setOptions(makeBsMonthOptions(), false);
+    monthSS.setValue(String(initMonth));
+
+    daySS.setOptions(makeDayOptions(initMaxDay), false);
+    daySS.setValue(String(initDay));
+
+    // Toggle buttons
+    document.getElementById('btn-bs-to-ad').addEventListener('click', function() {
+      if (mode !== 'bs-to-ad') switchMode('bs-to-ad');
+    });
+    document.getElementById('btn-ad-to-bs').addEventListener('click', function() {
+      if (mode !== 'ad-to-bs') switchMode('ad-to-bs');
+    });
+
+    // Today button
+    document.getElementById('btn-today').addEventListener('click', setToday);
+
+    // Convert button
+    document.getElementById('btn-convert').addEventListener('click', doConvert);
+
+    // Copy button
+    document.getElementById('btn-copy').addEventListener('click', copyResult);
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.ss')) {
+        document.querySelectorAll('.ss[aria-expanded="true"]').forEach(function(el) {
+          el.setAttribute('aria-expanded', 'false');
+          el.querySelector('.ss-list').hidden = true;
+        });
+      }
+    });
+  });
+})();
+</script>
+
+<style is:global>
+  .result-show {
+    animation: fadeInUp 0.3s ease both;
+  }
+</style>

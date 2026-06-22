@@ -1,0 +1,303 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import DateConverter from '../components/DateConverter.astro';
+import InfoSection from '../components/InfoSection.astro';
+import Footer from '../components/Footer.astro';
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Nepali Date Converter",
+      "alternateName": ["English Date to Nepali Date Converter", "English to Nepali Date Converter", "Nepali Date Converter to English", "BS to AD Converter", "AD to BS Converter", "Nepali Calendar Converter", "Online Nepali Date Converter", "Date Converter Nepal"],
+      "url": "https://dateconverternepali.com/date-converter",
+      "description": "Online nepali date converter — convert English to Nepali date and Nepali to English date. Accurate BS to AD and AD to BS date converter.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Nepali Calendar", "item": "https://dateconverternepali.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Date Converter", "item": "https://dateconverternepali.com/date-converter" }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How to convert Nepali date?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>To convert a Nepali date (BS) to English date (AD), select BS to AD mode, enter the Bikram Sambat date (year, month, day), and click Convert. The tool instantly displays the equivalent Gregorian date. For English to Nepali conversion, switch to AD to BS mode and enter the English date.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it 2081 or 2082 in Nepal?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>As of 2026 AD, Nepal is currently in Bikram Sambat year 2083. The year 2082 BS ended in mid-April 2026 when Nepali New Year (1 Baisakh 2083) began. The year 2081 BS corresponded to April 2024 – April 2025 AD.</p>" }
+        },
+        {
+          "@type": "Question",
+          "name": "What is BS and AD in Nepal?",
+          "acceptedAnswer": { "@type": "Answer", "text": "<p>BS stands for Bikram Sambat — the official calendar system of Nepal. AD stands for Anno Domini, the Gregorian calendar used internationally. BS is approximately 56 years and 8 months ahead of AD. For example, 2083 BS corresponds to 2026/2027 AD.</p>" }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<Layout
+  title="Nepali Date Converter to English — BS to AD & AD to BS Online"
+  description="Free english date to nepali date converter online. Convert AD to BS (English to Nepali) and BS to AD (Nepali to English) instantly. Accurate bikram sambat date converter."
+  keywords="nepali date converter, english to nepali date converter, nepali date converter to english, english date to nepali date converter, bs to ad converter, ad to bs converter, nepali date converter online, nepali date converter bs to ad"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Navbar />
+
+  <main>
+  <!-- Page Hero -->
+  <section class="page-hero" aria-labelledby="page-hero-title">
+    <div class="page-hero-gradient" aria-hidden="true">
+      <div class="phg-blob phg-blob--blue"></div>
+      <div class="phg-blob phg-blob--violet"></div>
+      <div class="phg-blob phg-blob--teal"></div>
+    </div>
+    <div class="container page-hero-content">
+      <div class="page-hero-eyebrow">
+        <span class="badge">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <circle cx="5" cy="5" r="4" fill="#007cf0" opacity="0.2"/>
+            <circle cx="5" cy="5" r="2" fill="#007cf0"/>
+          </svg>
+          BS to AD &amp; AD to BS — Nepali Date Converter to English
+        </span>
+      </div>
+      <h1 class="page-hero-title" id="page-hero-title">
+        English to Nepali Date <span class="gradient-text">Converter</span>
+      </h1>
+      <p class="page-hero-sub">
+        Convert English date to Nepali date (AD to BS) and Nepali date to English date (BS to AD) instantly.
+        Supports bikram sambat dates from 1970 B.S. to 2100 B.S.
+      </p>
+    </div>
+  </section>
+
+  <DateConverter />
+
+  <!-- SEO Content Section -->
+  <section class="seo-content container">
+    <h2>Nepali Date Converter to English &amp; English to Nepali</h2>
+    <p>Our free Nepali date converter to English makes it easy to convert Bikram Sambat (BS) dates to Gregorian (AD) and vice versa. Whether you need to convert a birth date, document date, or any important date — enter the date and get instant accurate results.</p>
+
+    <h3>Convert Nepali Date to English (BS to AD)</h3>
+    <p>Use the BS to AD mode to convert any Nepali date to its English (Gregorian) equivalent. Useful for visa applications, international forms, and any document requiring AD format dates.</p>
+
+    <h3>English Date to Nepali Date Converter (AD to BS)</h3>
+    <p>Select the AD to BS mode, enter your English date, and the converter will display the equivalent Nepali date in Bikram Sambat. This is useful for converting birth certificates, academic records, and official documents from Gregorian to Nepali format.</p>
+
+    <h3>About Bikram Sambat Calendar</h3>
+    <p>Bikram Sambat is the official calendar of Nepal, approximately 56 years and 8 months ahead of the Gregorian calendar. Unlike the fixed-length months in AD, Nepali months have 29–32 days determined by lunar and solar calculations. Our converter handles all these variations accurately for dates from 1970 BS to 2100 BS.</p>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section container">
+    <h2>Frequently Asked Questions</h2>
+    <details class="faq-item">
+      <summary>How to convert Nepali date?</summary>
+      <p>To convert a Nepali date (BS) to English date (AD), select BS to AD mode, enter the Bikram Sambat date (year, month, day), and click Convert. The tool instantly displays the equivalent Gregorian date. For English to Nepali conversion, switch to AD to BS mode and enter the English date.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is it 2081 or 2082 in Nepal?</summary>
+      <p>As of 2026 AD, Nepal is currently in Bikram Sambat year 2083. The year 2082 BS ended in mid-April 2026 when Nepali New Year (1 Baisakh 2083) began. The year 2081 BS corresponded to April 2024 – April 2025 AD.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is BS and AD in Nepal?</summary>
+      <p>BS stands for Bikram Sambat — the official calendar system of Nepal. AD stands for Anno Domini, the Gregorian calendar used internationally. BS is approximately 56 years and 8 months ahead of AD. For example, 2083 BS corresponds to 2026/2027 AD.</p>
+    </details>
+  </section>
+
+  <InfoSection />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  /* ── Page Hero ── */
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 56px 0 44px;
+    background: var(--color-canvas-soft);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .page-hero-gradient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .phg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    animation: phg-float 8s ease-in-out infinite;
+  }
+
+  .phg-blob--blue {
+    width: 420px; height: 320px;
+    top: -100px; left: -80px;
+    background: radial-gradient(circle, rgba(0,124,240,0.35), transparent 70%);
+    animation-delay: 0s;
+  }
+
+  .phg-blob--violet {
+    width: 360px; height: 260px;
+    top: -40px; right: 8%;
+    background: radial-gradient(circle, rgba(121,40,202,0.25), transparent 70%);
+    animation-delay: -3s;
+  }
+
+  .phg-blob--teal {
+    width: 300px; height: 280px;
+    bottom: -80px; left: 35%;
+    background: radial-gradient(circle, rgba(0,223,216,0.2), transparent 70%);
+    animation-delay: -5s;
+  }
+
+  @keyframes phg-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    33% { transform: translateY(-12px) scale(1.02); }
+    66% { transform: translateY(8px) scale(0.98); }
+  }
+
+  .page-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .page-hero-eyebrow { animation: dc-fadeInUp 0.4s ease both; }
+
+  .page-hero-title {
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 600;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    color: var(--color-ink);
+    margin: 0;
+    animation: dc-fadeInUp 0.4s ease 0.1s both;
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      var(--gradient-develop-start) 0%,
+      var(--gradient-preview-start) 50%,
+      var(--gradient-preview-end) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .page-hero-sub {
+    max-width: 480px;
+    font: var(--text-body-md);
+    color: var(--color-body);
+    margin: 0;
+    animation: dc-fadeInUp 0.4s ease 0.2s both;
+  }
+
+  @keyframes dc-fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .page-hero { padding: 40px 0 32px; }
+    .page-hero-title { letter-spacing: -1.5px; }
+  }
+
+  .seo-content {
+    padding: var(--space-3xl) 0;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .seo-content h2 {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-md);
+    text-align: center;
+  }
+  .seo-content h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: var(--space-lg) 0 var(--space-xs);
+  }
+  .seo-content p {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+    margin-bottom: var(--space-md);
+    max-width: 720px;
+  }
+
+  .faq-section {
+    padding: 0 0 var(--space-3xl);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .faq-section h2 {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .faq-item summary {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-ink);
+    padding: var(--space-md) 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--color-mute);
+    transition: transform 0.2s;
+  }
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+  .faq-item p {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+    padding: 0 0 var(--space-md);
+    max-width: 720px;
+  }
+</style>

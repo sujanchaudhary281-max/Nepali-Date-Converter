@@ -1,0 +1,272 @@
+---
+// InfoSection component — About the converter
+---
+
+<section class="info-section" id="about" aria-labelledby="info-headline">
+  <div class="container">
+    <!-- Section header -->
+    <div class="info-header">
+      <span class="info-eyebrow">About</span>
+      <h2 class="info-headline" id="info-headline">
+        Everything you need for date conversion.
+      </h2>
+      <p class="info-sub">
+        Our converter handles the Bikram Sambat calendar accurately, including variable month lengths, leap years (Adhik Maas), and the full historical range used in Nepal.
+      </p>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="info-grid" role="list">
+      <article class="info-card" role="listitem">
+        <div class="info-card-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2L12.09 7.26L18 8.27L14 12.14L15.18 18L10 15.27L4.82 18L6 12.14L2 8.27L7.91 7.26L10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="info-card-title">Highly Accurate</h3>
+        <p class="info-card-desc">
+          Uses a verified lookup table with correct month-day counts for every BS year from 1970 to 2100. Verified against the official Nepali calendar.
+        </p>
+      </article>
+
+      <article class="info-card" role="listitem">
+        <div class="info-card-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 6V10L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="info-card-title">Instant Results</h3>
+        <p class="info-card-desc">
+          Converts live as you type. No page reloads, no waiting. The result updates the moment you change any field, powered by client-side JavaScript.
+        </p>
+      </article>
+
+      <article class="info-card" role="listitem">
+        <div class="info-card-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2C7.33 2 5 4.33 5 7C5 9.43 6.66 11.47 8.9 11.9L9 18H11L11.1 11.9C13.34 11.47 15 9.43 15 7C15 4.33 12.67 2 10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="info-card-title">Smart Inputs</h3>
+        <p class="info-card-desc">
+          Searchable selects for Year, Month, and Day. Type to filter — finding 2083 is instant instead of scrolling through hundreds of options.
+        </p>
+      </article>
+
+      <article class="info-card" role="listitem">
+        <div class="info-card-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M2 7H18" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6 2V7M14 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="info-card-title">Wide Range</h3>
+        <p class="info-card-desc">
+          Covers BS 1970–2100 (AD 1913–2043). Suitable for birth date conversions, historical records, legal documents, and future planning.
+        </p>
+      </article>
+
+      <article class="info-card" role="listitem">
+        <div class="info-card-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M12 2H8L2 8V12L8 18H12L18 12V8L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 7V10M10 13H10.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="info-card-title">Accessible</h3>
+        <p class="info-card-desc">
+          Built with semantic HTML, proper ARIA labels, keyboard navigation, and screen reader support. Works for everyone.
+        </p>
+      </article>
+
+      <article class="info-card" role="listitem">
+        <div class="info-card-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 6H16M4 10H16M4 14H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="info-card-title">Copy Results</h3>
+        <p class="info-card-desc">
+          One-click copy of the converted date to your clipboard. Perfect for filling forms, emails, and official documents.
+        </p>
+      </article>
+    </div>
+
+    <!-- BS Calendar info -->
+    <div class="info-explainer">
+      <div class="info-explainer-content">
+        <h3 class="info-explainer-title">What is Bikram Sambat (BS)?</h3>
+        <p class="info-explainer-text">
+          Bikram Sambat (B.S.) is the official calendar of Nepal, approximately 56–57 years ahead of the Gregorian (A.D.) calendar. It has 12 months with variable lengths (29–32 days) and a year that starts in mid-April. The BS calendar is used for all official government records, bank documents, and public life in Nepal.
+        </p>
+        <div class="info-months">
+          <span class="info-month-tag">Baishakh</span>
+          <span class="info-month-tag">Jestha</span>
+          <span class="info-month-tag">Ashadh</span>
+          <span class="info-month-tag">Shrawan</span>
+          <span class="info-month-tag">Bhadra</span>
+          <span class="info-month-tag">Ashwin</span>
+          <span class="info-month-tag">Kartik</span>
+          <span class="info-month-tag">Mangsir</span>
+          <span class="info-month-tag">Poush</span>
+          <span class="info-month-tag">Magh</span>
+          <span class="info-month-tag">Falgun</span>
+          <span class="info-month-tag">Chaitra</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .info-section {
+    padding: var(--space-5xl) 0;
+    background: var(--color-canvas);
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  /* ── Header ── */
+  .info-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto var(--space-3xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .info-eyebrow {
+    font: var(--text-caption-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-mute);
+  }
+
+  .info-headline {
+    font: var(--text-display-lg);
+    letter-spacing: -1.28px;
+    color: var(--color-ink);
+  }
+
+  .info-sub {
+    font: var(--text-body-md);
+    color: var(--color-body);
+  }
+
+  /* ── Feature Grid ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-3xl);
+  }
+
+  .info-card {
+    background: var(--color-canvas-soft);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+
+  .info-card:hover {
+    border-color: var(--color-hairline-strong);
+    box-shadow: var(--shadow-3);
+    transform: translateY(-2px);
+  }
+
+  .info-card-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+    flex-shrink: 0;
+  }
+
+  .info-card-title {
+    font: var(--text-body-md-strong);
+    color: var(--color-ink);
+  }
+
+  .info-card-desc {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.6;
+  }
+
+  /* ── Explainer ── */
+  .info-explainer {
+    background: var(--color-canvas-soft);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+  }
+
+  .info-explainer-content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .info-explainer-title {
+    font: var(--text-display-sm);
+    letter-spacing: -0.6px;
+    color: var(--color-ink);
+  }
+
+  .info-explainer-text {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+  }
+
+  .info-months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    justify-content: center;
+  }
+
+  .info-month-tag {
+    font: var(--text-caption);
+    color: var(--color-body);
+    background: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-full);
+    padding: 3px var(--space-sm);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .info-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .info-section {
+      padding: var(--space-3xl) 0;
+    }
+
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .info-explainer {
+      padding: var(--space-lg);
+    }
+  }
+</style>

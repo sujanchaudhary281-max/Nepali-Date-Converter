@@ -1,0 +1,892 @@
+---
+// AgeCalculator component
+// Calendar data is sourced from src/data/calendar-data.json
+import CAL from '../data/calendar-data.json';
+---
+
+<section class="calculator-section" id="age-calculator" aria-labelledby="calculator-heading">
+  <div class="container">
+    <div class="calculator-card" role="main">
+      <h2 class="calculator-title" id="calculator-heading">Age Calculator</h2>
+      <p class="calculator-desc">Calculate exact age in Years, Months, and Days.</p>
+
+      <!-- Mode Selection -->
+      <div class="field-group">
+        <label class="field-label" for="calc-mode">Calendar System</label>
+        <div class="ss-trigger">
+          <select id="calc-mode" class="ss-input ss-select" aria-label="Calendar Mode">
+            <option value="BS">Bikram Sambat (BS)</option>
+            <option value="AD">Gregorian (AD)</option>
+          </select>
+          <span class="ss-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="calculator-grid">
+        <!-- Start Date -->
+        <div class="date-group">
+          <h3 class="group-title">Date of Birth / Start Date</h3>
+          <div class="inputs-row">
+            <div class="ss" id="start-year" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-label="Start Year">
+              <div class="ss-trigger">
+                <input type="text" class="ss-input" aria-autocomplete="list" aria-controls="start-year-list" autocomplete="off" spellcheck="false" placeholder="YYYY" aria-label="Start Year" />
+                <span class="ss-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <ul id="start-year-list" role="listbox" class="ss-list" aria-label="Year options" hidden></ul>
+            </div>
+            <div class="ss" id="start-month" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-label="Start Month">
+              <div class="ss-trigger">
+                <input type="text" class="ss-input" aria-autocomplete="list" aria-controls="start-month-list" autocomplete="off" spellcheck="false" placeholder="Month" aria-label="Start Month" />
+                <span class="ss-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <ul id="start-month-list" role="listbox" class="ss-list" aria-label="Month options" hidden></ul>
+            </div>
+            <div class="ss" id="start-day" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-label="Start Day">
+              <div class="ss-trigger">
+                <input type="text" class="ss-input" aria-autocomplete="list" aria-controls="start-day-list" autocomplete="off" spellcheck="false" placeholder="Day" aria-label="Start Day" />
+                <span class="ss-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <ul id="start-day-list" role="listbox" class="ss-list" aria-label="Day options" hidden></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- End Date -->
+        <div class="date-group">
+          <div class="group-header">
+            <h3 class="group-title">End Date</h3>
+            <button type="button" id="btn-use-today" class="btn btn-ghost btn-sm">Use Today</button>
+          </div>
+          <div class="inputs-row">
+            <div class="ss" id="end-year" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-label="End Year">
+              <div class="ss-trigger">
+                <input type="text" class="ss-input" aria-autocomplete="list" aria-controls="end-year-list" autocomplete="off" spellcheck="false" placeholder="YYYY" aria-label="End Year" />
+                <span class="ss-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <ul id="end-year-list" role="listbox" class="ss-list" aria-label="Year options" hidden></ul>
+            </div>
+            <div class="ss" id="end-month" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-label="End Month">
+              <div class="ss-trigger">
+                <input type="text" class="ss-input" aria-autocomplete="list" aria-controls="end-month-list" autocomplete="off" spellcheck="false" placeholder="Month" aria-label="End Month" />
+                <span class="ss-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <ul id="end-month-list" role="listbox" class="ss-list" aria-label="Month options" hidden></ul>
+            </div>
+            <div class="ss" id="end-day" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-label="End Day">
+              <div class="ss-trigger">
+                <input type="text" class="ss-input" aria-autocomplete="list" aria-controls="end-day-list" autocomplete="off" spellcheck="false" placeholder="Day" aria-label="End Day" />
+                <span class="ss-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 5L7 9L11 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <ul id="end-day-list" role="listbox" class="ss-list" aria-label="Day options" hidden></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <button type="button" id="btn-calculate" class="btn btn-primary">
+        Calculate Age
+      </button>
+
+      <!-- Result -->
+      <div class="calculator-result" id="calculator-result" hidden>
+        <div class="result-title">Calculated Age</div>
+        <div class="result-value" id="result-age"></div>
+        <div class="result-subtitle" id="result-total-days"></div>
+      </div>
+
+      <!-- Error -->
+      <div class="calculator-error" id="calculator-error" hidden>
+        <span id="calc-error-text">Invalid date combination.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .calculator-section {
+    padding: var(--space-4xl) 0;
+    background: var(--color-canvas);
+  }
+
+  .calculator-section .container {
+    display: flex;
+    justify-content: center;
+  }
+
+  .calculator-card {
+    background: var(--color-canvas);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-4);
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    border: 1px solid var(--color-hairline);
+  }
+
+  .calculator-title {
+    font: var(--text-display-sm);
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .calculator-desc {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    margin-top: -10px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .field-label {
+    font: var(--text-body-sm-strong);
+    color: var(--color-ink);
+  }
+
+  .ss-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .ss {
+    position: relative;
+  }
+
+  .ss-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 36px 0 var(--space-md);
+    border: 1.5px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font: var(--text-body-sm);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .ss-input::placeholder {
+    color: var(--color-mute);
+  }
+
+  .ss-input:focus {
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
+    cursor: text;
+  }
+
+  .ss[aria-expanded="true"] .ss-input {
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
+  }
+
+  .ss-select {
+    padding-right: 36px;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .ss-arrow {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-mute);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+  }
+
+  .ss[aria-expanded="true"] .ss-arrow {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  /* Dropdown */
+  .ss-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--color-canvas);
+    border: 1.5px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-5);
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 500;
+    padding: var(--space-xxs) 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-hairline) transparent;
+  }
+
+  .ss-list::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .ss-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .ss-list::-webkit-scrollbar-thumb {
+    background: var(--color-hairline-strong);
+    border-radius: 2px;
+  }
+
+  .ss-option {
+    padding: 8px var(--space-md);
+    font: var(--text-body-sm);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ss-option:hover,
+  .ss-option.ss-highlighted {
+    background: var(--color-canvas-soft-2);
+    cursor: pointer;
+  }
+
+  .ss-option.ss-selected {
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .ss-option.ss-selected::after {
+    content: '✓';
+    font-size: 12px;
+    color: var(--color-ink);
+  }
+
+  .ss-no-results {
+    padding: var(--space-sm);
+    font: var(--text-body-sm);
+    color: var(--color-mute);
+    text-align: center;
+  }
+
+  .calculator-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    background: var(--color-canvas-soft);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+  }
+
+  .date-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .group-title {
+    font: var(--text-body-sm-strong);
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .inputs-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--space-sm);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 var(--space-lg);
+    border-radius: var(--radius-sm);
+    font: var(--text-body-sm-strong);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+  
+  .btn-primary:hover {
+    background: #000;
+  }
+
+  .btn-sm {
+    height: 32px;
+    padding: 0 var(--space-sm);
+    font-size: 13px;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-body);
+    border: 1px solid var(--color-hairline);
+  }
+
+  .btn-ghost:hover {
+    background: var(--color-canvas-soft-2);
+  }
+
+  .calculator-result {
+    background: var(--color-canvas-soft);
+    border: 1.5px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    animation: fadeInUp 0.3s ease both;
+    text-align: center;
+  }
+
+  .result-title {
+    font: var(--text-caption-mono);
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+
+  .result-value {
+    font: var(--text-display-sm);
+    color: var(--gradient-develop-start);
+    font-weight: 700;
+  }
+
+  .result-subtitle {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+  }
+
+  .calculator-error {
+    color: var(--color-error);
+    font: var(--text-body-sm);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-error-soft);
+    border-radius: var(--radius-sm);
+    animation: fadeIn 0.2s ease;
+    text-align: center;
+  }
+  
+  @media (max-width: 480px) {
+    .inputs-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline define:vars={{ CAL }}>
+(function() {
+  'use strict';
+
+  var BS_START_YEAR = CAL.BS_START_YEAR;
+  var BS_END_YEAR   = CAL.BS_END_YEAR;
+  var BS_DATA       = CAL.BS_DATA;
+  // AD epoch parsed from JSON ("YYYY-MM-DD"), built in local time
+  var _ep = CAL.AD_EPOCH.split("-");
+  var AD_EPOCH = new Date(+_ep[0], +_ep[1] - 1, +_ep[2]);
+  
+  function adToBs(date) {
+    var diffMs = date - AD_EPOCH;
+    if (diffMs < 0) return null;
+    var totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    var bsYear = BS_START_YEAR;
+    var bsMonth = 1;
+    var bsDay = 1;
+    
+    var daysCount = 0;
+    while (true) {
+      var yIdx = bsYear - BS_START_YEAR;
+      if (!BS_DATA[yIdx]) break;
+      var daysInYear = 0;
+      for (var m = 0; m < 12; m++) daysInYear += BS_DATA[yIdx][m];
+      if (daysCount + daysInYear > totalDays) break;
+      daysCount += daysInYear;
+      bsYear++;
+    }
+    
+    var yrIdx = bsYear - BS_START_YEAR;
+    if (!BS_DATA[yrIdx]) return null;
+    for (var m = 0; m < 12; m++) {
+      var daysInMonth = BS_DATA[yrIdx][m];
+      if (daysCount + daysInMonth > totalDays) {
+        bsMonth = m + 1;
+        break;
+      }
+      daysCount += daysInMonth;
+    }
+    bsDay = totalDays - daysCount + 1;
+    return { year: bsYear, month: bsMonth, day: bsDay };
+  }
+
+  function getDaysInMonthAD(year, month) {
+    return new Date(year, month, 0).getDate();
+  }
+
+  // ── SearchSelect Component (EXACT COPY FROM DateConverter) ──
+  function SearchSelect(containerId, onChangeFn) {
+    this.container = document.getElementById(containerId);
+    this.input = this.container.querySelector('.ss-input');
+    this.list = this.container.querySelector('.ss-list');
+    this.onChange = onChangeFn;
+    this.options = [];    // [{value, label}]
+    this.selectedValue = null;
+    this.isOpen = false;
+    this.highlightedIdx = -1;
+    this.filteredOptions = [];
+
+    this._bindEvents();
+  }
+
+  SearchSelect.prototype._renderList = function() {
+    var self = this;
+    if (!self.filteredOptions.length) {
+      self.list.innerHTML = '<li class="ss-no-results" role="option" aria-disabled="true">No results</li>';
+      return;
+    }
+    self.list.innerHTML = self.filteredOptions.map(function(opt, i) {
+      var isSelected = String(opt.value) === String(self.selectedValue);
+      var isHighlighted = i === self.highlightedIdx;
+      var cls = 'ss-option' +
+        (isSelected ? ' ss-selected' : '') +
+        (isHighlighted ? ' ss-highlighted' : '');
+      return '<li role="option" class="' + cls + '" data-value="' + opt.value + '" aria-selected="' + isSelected + '">' +
+        opt.label + '</li>';
+    }).join('');
+  };
+
+  SearchSelect.prototype._getLabel = function(value) {
+    var opt = this.options.find(function(o) { return String(o.value) === String(value); });
+    return opt ? opt.label : '';
+  };
+
+  SearchSelect.prototype.open = function() {
+    var self = this;
+    self.isOpen = true;
+    self.filteredOptions = self.options.slice();
+    self.highlightedIdx = -1;
+    // Find currently selected
+    for (var i = 0; i < self.filteredOptions.length; i++) {
+      if (String(self.filteredOptions[i].value) === String(self.selectedValue)) {
+        self.highlightedIdx = i;
+        break;
+      }
+    }
+    self.container.setAttribute('aria-expanded', 'true');
+    self.list.hidden = false;
+    self._renderList();
+    self.input.select();
+    self.input.value = '';
+    // Scroll to highlighted
+    var highlighted = self.list.querySelector('.ss-highlighted');
+    if (highlighted) setTimeout(function() { highlighted.scrollIntoView({ block: 'nearest' }); }, 0);
+
+    // Close all other open selects
+    document.querySelectorAll('.ss[aria-expanded="true"]').forEach(function(el) {
+      if (el !== self.container) {
+        el.setAttribute('aria-expanded', 'false');
+        el.querySelector('.ss-list').hidden = true;
+      }
+    });
+  };
+
+  SearchSelect.prototype.close = function() {
+    this.isOpen = false;
+    this.container.setAttribute('aria-expanded', 'false');
+    this.list.hidden = true;
+    this.highlightedIdx = -1;
+    this.input.value = this._getLabel(this.selectedValue);
+  };
+
+  SearchSelect.prototype.selectOption = function(value) {
+    this.selectedValue = String(value);
+    this.input.value = this._getLabel(value);
+    this.close();
+    this.onChange(value);
+  };
+
+  SearchSelect.prototype._filter = function(query) {
+    var q = query.toLowerCase().trim();
+    this.filteredOptions = q
+      ? this.options.filter(function(o) {
+          return o.label.toLowerCase().indexOf(q) !== -1 ||
+                 String(o.value).indexOf(q) !== -1;
+        })
+      : this.options.slice();
+    this.highlightedIdx = this.filteredOptions.length > 0 ? 0 : -1;
+    this._renderList();
+  };
+
+  SearchSelect.prototype._bindEvents = function() {
+    var self = this;
+
+    self.input.addEventListener('click', function() {
+      if (self.isOpen) self.close();
+      else self.open();
+    });
+
+    self.input.addEventListener('input', function() {
+      if (!self.isOpen) self.open();
+      self._filter(self.input.value);
+    });
+
+    self.input.addEventListener('keydown', function(e) {
+      if (!self.isOpen) {
+        if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          self.open();
+        }
+        return;
+      }
+      switch (e.key) {
+        case 'ArrowDown':
+          e.preventDefault();
+          self.highlightedIdx = Math.min(self.highlightedIdx + 1, self.filteredOptions.length - 1);
+          self._renderList();
+          var hl = self.list.querySelector('.ss-highlighted');
+          if (hl) hl.scrollIntoView({ block: 'nearest' });
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          self.highlightedIdx = Math.max(self.highlightedIdx - 1, 0);
+          self._renderList();
+          var hlu = self.list.querySelector('.ss-highlighted');
+          if (hlu) hlu.scrollIntoView({ block: 'nearest' });
+          break;
+        case 'Enter':
+          e.preventDefault();
+          if (self.highlightedIdx >= 0 && self.filteredOptions[self.highlightedIdx]) {
+            self.selectOption(self.filteredOptions[self.highlightedIdx].value);
+          }
+          break;
+        case 'Escape':
+        case 'Tab':
+          self.close();
+          break;
+      }
+    });
+
+    self.list.addEventListener('mousedown', function(e) {
+      var optEl = e.target.closest('.ss-option');
+      if (optEl && optEl.dataset.value) {
+        e.preventDefault();
+        self.selectOption(optEl.dataset.value);
+      }
+    });
+
+    self.input.addEventListener('blur', function() {
+      setTimeout(function() { if (self.isOpen) self.close(); }, 150);
+    });
+  };
+
+  SearchSelect.prototype.setValue = function(value) {
+    this.selectedValue = String(value);
+    this.input.value = this._getLabel(value);
+  };
+
+  SearchSelect.prototype.setOptions = function(optionsArr, preserveValue) {
+    this.options = optionsArr;
+    this.filteredOptions = optionsArr.slice();
+    if (!preserveValue || !optionsArr.find(function(o) { return String(o.value) === String(this.selectedValue); }, this)) {
+      // Try to preserve the value if still valid, else use last option
+      var match = optionsArr.find(function(o) { return String(o.value) === String(this.selectedValue); }, this);
+      if (!match && optionsArr.length) {
+        this.selectedValue = String(optionsArr[optionsArr.length - 1].value);
+      }
+    }
+    this.input.value = this._getLabel(this.selectedValue);
+  };
+
+  // ── Initialize Inputs ──
+  var btnUseToday = document.getElementById('btn-use-today');
+  var btnCalc = document.getElementById('btn-calculate');
+  var modeSelect = document.getElementById('calc-mode');
+  
+  var startYearSS = new SearchSelect('start-year', function() {});
+  var startMonthSS = new SearchSelect('start-month', function() {});
+  var startDaySS = new SearchSelect('start-day', function() {});
+  
+  var endYearSS = new SearchSelect('end-year', function() {});
+  var endMonthSS = new SearchSelect('end-month', function() {});
+  var endDaySS = new SearchSelect('end-day', function() {});
+
+  // Month names sourced from calendar-data.json
+  var BS_MONTHS_LIST = CAL.BS_MONTHS;
+  var AD_MONTHS_LIST = CAL.AD_MONTHS;
+
+  function makeBsYearOptions() {
+    var opts = [];
+    for (var y = BS_START_YEAR; y <= BS_END_YEAR; y++) {
+      opts.push({ value: String(y), label: String(y) });
+    }
+    return opts;
+  }
+
+  function makeAdYearOptions() {
+    var opts = [];
+    for (var y = CAL.AD_YEAR_START; y <= CAL.AD_YEAR_END; y++) {
+      opts.push({ value: String(y), label: String(y) });
+    }
+    return opts;
+  }
+
+  function makeBsMonthOptions() {
+    return BS_MONTHS_LIST.map(function(name, i) {
+      return { value: String(i + 1), label: name + ' (' + (i + 1) + ')' };
+    });
+  }
+
+  function makeAdMonthOptions() {
+    return AD_MONTHS_LIST.map(function(name, i) {
+      return { value: String(i + 1), label: name };
+    });
+  }
+
+  function makeDayOptions(maxDay) {
+    var opts = [];
+    for (var d = 1; d <= maxDay; d++) {
+      opts.push({ value: String(d), label: String(d) });
+    }
+    return opts;
+  }
+
+  // Initialize year options based on mode
+  function updateYearOptions() {
+    var mode = modeSelect.value;
+    if (mode === 'BS') {
+      startYearSS.setOptions(makeBsYearOptions(), true);
+      endYearSS.setOptions(makeBsYearOptions(), true);
+    } else {
+      startYearSS.setOptions(makeAdYearOptions(), true);
+      endYearSS.setOptions(makeAdYearOptions(), true);
+    }
+  }
+
+  // Initialize month options based on mode
+  function updateMonthOptions() {
+    var mode = modeSelect.value;
+    if (mode === 'BS') {
+      startMonthSS.setOptions(makeBsMonthOptions(), true);
+      endMonthSS.setOptions(makeBsMonthOptions(), true);
+    } else {
+      startMonthSS.setOptions(makeAdMonthOptions(), true);
+      endMonthSS.setOptions(makeAdMonthOptions(), true);
+    }
+  }
+
+  // Initialize day options (1-32)
+  startDaySS.setOptions(makeDayOptions(32), true);
+  endDaySS.setOptions(makeDayOptions(32), true);
+
+  // Initialize with BS mode
+  updateYearOptions();
+  updateMonthOptions();
+
+  // Set start date to 1999 equivalent (BS: 2055 Baishakh 1)
+  startYearSS.setValue('2055');
+  startMonthSS.setValue('1');
+  startDaySS.setValue('1');
+
+  // Set end date to today by default (BS mode)
+  var now = new Date();
+  var todayBs = adToBs(now);
+  if (todayBs) {
+    endYearSS.setValue(String(todayBs.year));
+    endMonthSS.setValue(String(todayBs.month));
+    endDaySS.setValue(String(todayBs.day));
+  }
+
+  // Update options when mode changes
+  modeSelect.addEventListener('change', function() {
+    updateYearOptions();
+    updateMonthOptions();
+    
+    // Update dates based on new mode
+    var mode = modeSelect.value;
+    var now = new Date();
+    
+    if (mode === 'AD') {
+      // Set start date to 1999 AD (January 1)
+      startYearSS.setValue('1999');
+      startMonthSS.setValue('1');
+      startDaySS.setValue('1');
+      
+      // Set end date to today AD
+      endYearSS.setValue(String(now.getFullYear()));
+      endMonthSS.setValue(String(now.getMonth() + 1));
+      endDaySS.setValue(String(now.getDate()));
+    } else {
+      // Set start date to BS 2055 (equivalent to 1999 AD)
+      startYearSS.setValue('2055');
+      startMonthSS.setValue('1');
+      startDaySS.setValue('1');
+      
+      // Set end date to today BS
+      var todayBs = adToBs(now);
+      if (todayBs) {
+        endYearSS.setValue(String(todayBs.year));
+        endMonthSS.setValue(String(todayBs.month));
+        endDaySS.setValue(String(todayBs.day));
+      }
+    }
+  });
+  
+  var resArea = document.getElementById('calculator-result');
+  var resAge = document.getElementById('result-age');
+  var resTotal = document.getElementById('result-total-days');
+  var errArea = document.getElementById('calculator-error');
+
+  function showError(msg) {
+    resArea.hidden = true;
+    errArea.hidden = false;
+    document.getElementById('calc-error-text').textContent = msg || 'Invalid date combination.';
+  }
+
+  function clearError() {
+    errArea.hidden = true;
+  }
+
+  // Update helper to set values in dropdown inputs
+  function setInputValue(ssInstance, value) {
+    ssInstance.setValue(value);
+  }
+
+  if (btnUseToday) {
+    btnUseToday.addEventListener('click', function() {
+      var mode = modeSelect.value;
+      var now = new Date();
+      if (mode === 'AD') {
+        setInputValue(endYearSS, now.getFullYear());
+        setInputValue(endMonthSS, now.getMonth() + 1);
+        setInputValue(endDaySS, now.getDate());
+      } else {
+        var todayBs = adToBs(now);
+        if (todayBs) {
+          setInputValue(endYearSS, todayBs.year);
+          setInputValue(endMonthSS, todayBs.month);
+          setInputValue(endDaySS, todayBs.day);
+        }
+      }
+    });
+  }
+
+  if (btnCalc) {
+    btnCalc.addEventListener('click', function() {
+      clearError();
+      var mode = modeSelect.value;
+      
+      var y1 = parseInt(startYearSS.selectedValue, 10);
+      var m1 = parseInt(startMonthSS.selectedValue, 10);
+      var d1 = parseInt(startDaySS.selectedValue, 10);
+      
+      var y2 = parseInt(endYearSS.selectedValue, 10);
+      var m2 = parseInt(endMonthSS.selectedValue, 10);
+      var d2 = parseInt(endDaySS.selectedValue, 10);
+      
+      if (!y1 || !m1 || !d1 || !y2 || !m2 || !d2) {
+        return showError('Please fill out all date fields.');
+      }
+      
+      var yDiff = y2 - y1;
+      var mDiff = m2 - m1;
+      var dDiff = d2 - d1;
+      
+      // Basic validation
+      if (yDiff < 0 || (yDiff === 0 && mDiff < 0) || (yDiff === 0 && mDiff === 0 && dDiff < 0)) {
+        return showError('End date must be greater than or equal to start date.');
+      }
+
+      if (dDiff < 0) {
+        mDiff--;
+        // borrow days from previous month of end date
+        if (mode === 'AD') {
+          var prevM = m2 - 1;
+          var prevY = y2;
+          if (prevM === 0) {
+            prevM = 12;
+            prevY--;
+          }
+          var daysInPrevMonth = getDaysInMonthAD(prevY, prevM);
+          dDiff += daysInPrevMonth;
+        } else {
+          var prevMIdx = m2 - 2;
+          var prevYBS = y2;
+          if (prevMIdx < 0) {
+            prevMIdx = 11;
+            prevYBS--;
+          }
+          var yrIdx = prevYBS - BS_START_YEAR;
+          if (yrIdx < 0 || yrIdx >= BS_DATA.length) {
+            return showError('BS Date out of supported range (1970 - 2100).');
+          }
+          var daysInPrevMonth = BS_DATA[yrIdx][prevMIdx];
+          dDiff += daysInPrevMonth;
+        }
+      }
+      
+      if (mDiff < 0) {
+        yDiff--;
+        mDiff += 12;
+      }
+      
+      resAge.innerHTML = yDiff + ' <span style="font-size: 20px; font-weight:500; color:var(--color-body)">Years</span> ' + 
+                         mDiff + ' <span style="font-size: 20px; font-weight:500; color:var(--color-body)">Months</span> ' + 
+                         dDiff + ' <span style="font-size: 20px; font-weight:500; color:var(--color-body)">Days</span>';
+      
+      resArea.hidden = false;
+    });
+  }
+
+})();
+</script>

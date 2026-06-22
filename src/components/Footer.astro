@@ -1,0 +1,148 @@
+---
+// Footer component
+---
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <a href="/" class="footer-brand-link" aria-label="Nepali Calendar">
+          <span class="footer-brand-icon" aria-hidden="true">📅</span>
+          <span class="footer-brand-name">Nepali Calendar</span>
+        </a>
+        <p class="footer-brand-desc">
+          Your complete Nepali Calendar — today's date, festivals, date converter, and more.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <div class="footer-nav-col">
+          <span class="footer-nav-heading">Tools</span>
+          <a href="/date-converter" class="footer-nav-link">Date Converter</a>
+          <a href="/age-calculator" class="footer-nav-link">Age Calculator</a>
+          <a href="/nepali-calendar" class="footer-nav-link">Nepali Calendar</a>
+          <a href="/unicode/preeti-to-unicode" class="footer-nav-link">Preeti to Unicode</a>
+          <a href="/unicode/unicode-to-preeti" class="footer-nav-link">Unicode to Preeti</a>
+        </div>
+
+        <div class="footer-nav-col">
+          <span class="footer-nav-heading">Company</span>
+          <a href="/about" class="footer-nav-link">About Us</a>
+          <a href="/contact" class="footer-nav-link">Contact Us</a>
+          <a href="/privacy-policy" class="footer-nav-link">Privacy Policy</a>
+          <a href="/terms" class="footer-nav-link">Terms & Conditions</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        © {new Date().getFullYear()} dateconverternepali.com — Made with ❤️ for Nepal
+      </p>
+      <p class="footer-note">
+        Covers BS 1970–2100 · Free to use · No ads
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-canvas);
+    border-top: 1px solid var(--color-hairline);
+    padding: var(--space-4xl) 0 var(--space-xl);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+    border-bottom: 1px solid var(--color-hairline);
+    margin-bottom: var(--space-xl);
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    max-width: 280px;
+  }
+
+  .footer-brand-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    text-decoration: none;
+    color: var(--color-ink);
+    font: var(--text-body-sm-strong);
+  }
+
+  .footer-brand-link:hover { color: var(--color-body); }
+
+  .footer-brand-icon { font-size: 18px; line-height: 1; }
+  .footer-brand-name { font: var(--text-body-sm-strong); }
+
+  .footer-brand-desc {
+    font: var(--text-body-sm);
+    color: var(--color-mute);
+    line-height: 1.6;
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: var(--space-3xl);
+  }
+
+  .footer-nav-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .footer-nav-heading {
+    font: var(--text-caption-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-mute);
+    margin-bottom: var(--space-xxs);
+  }
+
+  .footer-nav-link {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .footer-nav-link:hover { color: var(--color-ink); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .footer-copy,
+  .footer-note {
+    font: var(--text-caption);
+    color: var(--color-mute);
+  }
+
+  @media (max-width: 640px) {
+    .footer-inner {
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+  }
+</style>

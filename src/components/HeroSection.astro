@@ -1,0 +1,332 @@
+---
+// HeroSection component
+// Calendar data is sourced from src/data/calendar-data.json
+import CAL from '../data/calendar-data.json';
+---
+
+<section class="hero" aria-labelledby="hero-h1-title">
+  <!-- Atmospheric mesh gradient backdrop -->
+  <div class="hero-gradient" aria-hidden="true">
+    <div class="hero-gradient-blob hero-gradient-blob--blue"></div>
+    <div class="hero-gradient-blob hero-gradient-blob--violet"></div>
+    <div class="hero-gradient-blob hero-gradient-blob--teal"></div>
+    <div class="hero-gradient-blob hero-gradient-blob--pink"></div>
+  </div>
+
+  <div class="container hero-content">
+    <!-- Eyebrow badge -->
+    <div class="hero-eyebrow" aria-label="Feature info">
+      <span class="badge">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+          <circle cx="5" cy="5" r="4" fill="#22c55e" opacity="0.2"/>
+          <circle cx="5" cy="5" r="2" fill="#22c55e"/>
+        </svg>
+        Nepali Calendar — Today's Nepali Date &amp; Time
+      </span>
+    </div>
+
+    <h1 id="hero-h1-title" class="hero-h1">
+      Nepali <span class="hero-h1-gradient">Calendar</span> — Today's Nepali Date
+    </h1>
+
+    <!-- Live Date and Time -->
+    <div class="hero-live" aria-live="polite">
+      <p class="hero-headline" id="live-bs-date">
+        <span class="hero-headline-gradient">Loading date...</span>
+      </p>
+      <p class="hero-ad-date" id="live-ad-date">Loading...</p>
+      <div class="hero-clock-display" id="live-clock">
+        --:--:--
+      </div>
+    </div>
+
+    <p class="hero-seo-text">
+      Your free online Nepali date converter today — check today's nepali date, tomorrow's nepali date, current nepali date in Bikram Sambat, BS date today, and nepali time. Accurate nepali patro &amp; date converter online.
+    </p>
+
+    <nav class="hero-links" aria-label="Quick links">
+      <a href="/about" class="hero-link">About Us</a>
+      <a href="/contact" class="hero-link">Contact Us</a>
+      <a href="/privacy-policy" class="hero-link">Privacy Policy</a>
+      <a href="/terms" class="hero-link">Terms & Conditions</a>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4xl) 0 var(--space-3xl);
+    background: var(--color-canvas-soft);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  /* ── Mesh gradient backdrop ── */
+  .hero-gradient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .hero-gradient-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    will-change: transform;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .hero-gradient-blob--blue {
+    width: 500px;
+    height: 400px;
+    top: -100px;
+    left: -100px;
+    background: radial-gradient(circle, rgba(0, 124, 240, 0.35), transparent 70%);
+    animation-delay: 0s;
+  }
+
+  .hero-gradient-blob--violet {
+    width: 400px;
+    height: 300px;
+    top: -50px;
+    right: 10%;
+    background: radial-gradient(circle, rgba(121, 40, 202, 0.25), transparent 70%);
+    animation-delay: -3s;
+  }
+
+  .hero-gradient-blob--teal {
+    width: 350px;
+    height: 350px;
+    bottom: -100px;
+    left: 30%;
+    background: radial-gradient(circle, rgba(0, 223, 216, 0.2), transparent 70%);
+    animation-delay: -5s;
+  }
+
+  .hero-gradient-blob--pink {
+    width: 300px;
+    height: 250px;
+    top: 20px;
+    right: 30%;
+    background: radial-gradient(circle, rgba(255, 0, 128, 0.12), transparent 70%);
+    animation-delay: -1.5s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    33% { transform: translateY(-12px) scale(1.02); }
+    66% { transform: translateY(8px) scale(0.98); }
+  }
+
+  /* ── Content ── */
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .hero-eyebrow {
+    animation: fadeInUp 0.5s ease both;
+  }
+
+  .hero-h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    color: var(--color-ink);
+    margin: 0;
+    animation: fadeInUp 0.5s ease 0.05s both;
+  }
+
+  .hero-h1-gradient {
+    background: linear-gradient(135deg, #7928ca 0%, #ff0080 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Headline ── */
+  .hero-headline {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -2.5px;
+    color: var(--color-ink);
+    animation: fadeInUp 0.5s ease 0.1s both;
+  }
+
+  .hero-br {
+    display: none;
+  }
+
+  .hero-headline-gradient {
+    background: linear-gradient(
+      135deg,
+      var(--gradient-develop-start) 0%,
+      var(--gradient-preview-start) 50%,
+      var(--gradient-preview-end) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Live Clock & AD Date ── */
+  .hero-live {
+    margin-bottom: var(--space-sm);
+  }
+
+  .hero-ad-date {
+    font-size: clamp(18px, 3vw, 24px);
+    color: var(--color-body);
+    margin-top: var(--space-xs);
+    font-weight: 500;
+    animation: fadeInUp 0.5s ease 0.15s both;
+  }
+
+  .hero-seo-text {
+    max-width: 520px;
+    font: var(--text-body-sm);
+    color: var(--color-mute);
+    text-align: center;
+    margin-top: var(--space-md);
+    animation: fadeInUp 0.5s ease 0.3s both;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm) var(--space-md);
+    animation: fadeInUp 0.5s ease 0.35s both;
+  }
+
+  .hero-link {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    text-decoration: none;
+    padding: var(--space-xs) var(--space-md);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .hero-link:hover {
+    border-color: var(--color-body);
+    color: var(--color-ink);
+  }
+
+  .hero-clock-display {
+    font: var(--text-display-sm);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    margin-top: var(--space-xs);
+    letter-spacing: 1px;
+    font-weight: 600;
+    animation: fadeInUp 0.5s ease 0.25s both;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .hero {
+      min-height: auto;
+      padding: var(--space-3xl) 0 var(--space-xl);
+    }
+
+    .hero-headline {
+      letter-spacing: -1.5px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+    }
+
+    .hero-br {
+      display: block;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding: var(--space-xl) 0 var(--space-lg);
+    }
+  }
+</style>
+
+<script is:inline define:vars={{ CAL }}>
+(function() {
+  'use strict';
+
+  var BS_START_YEAR = CAL.BS_START_YEAR;
+  var BS_DATA       = CAL.BS_DATA;
+  var _ep = CAL.AD_EPOCH.split("-");
+  var AD_EPOCH = new Date(+_ep[0], +_ep[1] - 1, +_ep[2]);
+  var BS_MONTHS = CAL.BS_MONTHS;
+
+  function adToBs(date) {
+    var diffMs = date - AD_EPOCH;
+    if (diffMs < 0) return null;
+    var totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    var bsYear = BS_START_YEAR;
+    var daysCount = 0;
+    while (true) {
+      var yIdx = bsYear - BS_START_YEAR;
+      if (!BS_DATA[yIdx]) break;
+      var daysInYear = 0;
+      for (var m = 0; m < 12; m++) daysInYear += BS_DATA[yIdx][m];
+      if (daysCount + daysInYear > totalDays) break;
+      daysCount += daysInYear;
+      bsYear++;
+    }
+    var yrIdx = bsYear - BS_START_YEAR;
+    if (!BS_DATA[yrIdx]) return null;
+    var bsMonth = 1;
+    for (var m = 0; m < 12; m++) {
+      var daysInMonth = BS_DATA[yrIdx][m];
+      if (daysCount + daysInMonth > totalDays) {
+        bsMonth = m + 1;
+        break;
+      }
+      daysCount += daysInMonth;
+    }
+    var bsDay = totalDays - daysCount + 1;
+    return { year: bsYear, month: bsMonth, day: bsDay };
+  }
+
+  // Current BS Date display
+  var todayBs = adToBs(new Date());
+  var dateDisplay = document.getElementById('live-bs-date');
+  if (todayBs && dateDisplay) {
+    dateDisplay.innerHTML = '<span class="hero-headline-gradient">' + BS_MONTHS[todayBs.month - 1] + '</span> ' + todayBs.day + ', ' + todayBs.year + ' BS';
+  }
+
+  // Current AD Date display
+  var adDateEl = document.getElementById('live-ad-date');
+  if (adDateEl) {
+    var now = new Date();
+    adDateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  // Live Clock
+  var clockDisplay = document.getElementById('live-clock');
+  function updateClock() {
+    if(clockDisplay) {
+      clockDisplay.textContent = new Date().toLocaleTimeString('en-US');
+    }
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+})();
+</script>

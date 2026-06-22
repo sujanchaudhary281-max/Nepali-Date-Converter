@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Privacy Policy — Nepali Calendar | dateconverternepali.com"
+  description="Privacy Policy for dateconverternepali.com. Learn how we collect, use, and protect your information."
+>
+  <Navbar />
+  <main class="page-content">
+    <div class="container">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: June 7, 2026</p>
+
+      <h2>Information We Collect</h2>
+      <p>We do not collect any personal information from our users. Our website does not require registration, login, or any form of personal data submission to use our tools.</p>
+
+      <h2>Cookies & Analytics</h2>
+      <p>We may use cookies and third-party analytics services (such as Google Analytics) to understand how visitors use our website. These tools collect anonymous data such as page views, browser type, and device information. No personally identifiable information is collected.</p>
+
+      <h2>Third-Party Services</h2>
+      <p>Our website may contain links to third-party websites. We are not responsible for the privacy practices of those websites. We encourage you to read their privacy policies.</p>
+
+      <h2>Data Security</h2>
+      <p>We take reasonable measures to protect the information collected through our website. Since we do not collect personal data, the risk to your privacy is minimal.</p>
+
+      <h2>Children's Privacy</h2>
+      <p>Our website is not directed at children under 13. We do not knowingly collect any information from children.</p>
+
+      <h2>Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+
+      <h2>Contact Us</h2>
+      <p>If you have questions about this Privacy Policy, please visit our <a href="/contact">Contact Us</a> page.</p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-content {
+    padding: var(--space-3xl) 0;
+  }
+  .page-content .container {
+    max-width: 900px;
+  }
+  .page-content h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-xs);
+  }
+  .updated {
+    font: var(--text-caption);
+    color: var(--color-mute);
+    margin-bottom: var(--space-xl);
+  }
+  .page-content h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: var(--space-lg) 0 var(--space-sm);
+  }
+  .page-content p, .page-content ul {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+    margin-bottom: var(--space-md);
+  }
+  .page-content a {
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+</style>

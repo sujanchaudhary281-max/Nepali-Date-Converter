@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Terms & Conditions — Nepali Calendar | dateconverternepali.com"
+  description="Terms and Conditions for using dateconverternepali.com and its Nepali Calendar tools."
+>
+  <Navbar />
+  <main class="page-content">
+    <div class="container">
+      <h1>Terms &amp; Conditions</h1>
+      <p class="updated">Last updated: June 7, 2026</p>
+
+      <h2>Acceptance of Terms</h2>
+      <p>By accessing and using dateconverternepali.com, you agree to be bound by these Terms & Conditions. If you do not agree, please do not use our website.</p>
+
+      <h2>Use of Service</h2>
+      <p>Our tools — including the Nepali Calendar, Date Converter, Age Calculator, and Unicode converters — are provided free of charge for personal and non-commercial use. You may not use our services for any unlawful purpose.</p>
+
+      <h2>Accuracy of Information</h2>
+      <p>While we strive for accuracy, we do not guarantee that all information (dates, rates, prices) is error-free. Calendar data is based on verified sources, but users should cross-verify critical dates with official sources.</p>
+
+      <h2>Intellectual Property</h2>
+      <p>All content, design, and code on this website are the property of dateconverternepali.com. You may not reproduce, distribute, or create derivative works without written permission.</p>
+
+      <h2>Limitation of Liability</h2>
+      <p>dateconverternepali.com is provided "as is" without any warranties. We are not liable for any damages arising from the use of our website or reliance on the information provided.</p>
+
+      <h2>External Links</h2>
+      <p>Our website may contain links to third-party sites. We are not responsible for their content or privacy practices.</p>
+
+      <h2>Changes to Terms</h2>
+      <p>We reserve the right to update these Terms & Conditions at any time. Continued use of the website after changes constitutes acceptance of the new terms.</p>
+
+      <h2>Contact</h2>
+      <p>For questions regarding these terms, please visit our <a href="/contact">Contact Us</a> page.</p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-content {
+    padding: var(--space-3xl) 0;
+  }
+  .page-content .container {
+    max-width: 900px;
+  }
+  .page-content h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-xs);
+  }
+  .updated {
+    font: var(--text-caption);
+    color: var(--color-mute);
+    margin-bottom: var(--space-xl);
+  }
+  .page-content h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: var(--space-lg) 0 var(--space-sm);
+  }
+  .page-content p {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+    margin-bottom: var(--space-md);
+  }
+  .page-content a {
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Contact Us — Nepali Calendar | dateconverternepali.com"
+  description="Contact dateconverternepali.com for feedback, suggestions, or inquiries about our Nepali Calendar tools."
+>
+  <Navbar />
+  <main class="page-content">
+    <div class="container">
+      <h1>Contact Us</h1>
+
+      <p>We'd love to hear from you! Whether you have feedback, suggestions, bug reports, or business inquiries, feel free to reach out.</p>
+
+      <h2>Get in Touch</h2>
+      <ul>
+        <li><strong>Email:</strong> contact@dateconverternepali.com</li>
+        <li><strong>Website:</strong> <a href="https://dateconverternepali.com">dateconverternepali.com</a></li>
+      </ul>
+
+      <h2>Feedback & Suggestions</h2>
+      <p>Found a bug or have an idea to improve our tools? We appreciate all feedback. Drop us an email and we'll get back to you as soon as possible.</p>
+
+      <h2>Business Inquiries</h2>
+      <p>For partnerships, advertising, or collaboration opportunities, please contact us via email.</p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-content {
+    padding: var(--space-3xl) 0;
+  }
+  .page-content .container {
+    max-width: 900px;
+  }
+  .page-content h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-lg);
+  }
+  .page-content h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: var(--space-lg) 0 var(--space-sm);
+  }
+  .page-content p, .page-content ul {
+    font: var(--text-body-sm);
+    color: var(--color-body);
+    line-height: 1.7;
+    margin-bottom: var(--space-md);
+  }
+  .page-content ul {
+    padding-left: var(--space-lg);
+    list-style: none;
+  }
+  .page-content li {
+    margin-bottom: var(--space-xs);
+  }
+  .page-content a {
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+</style>
